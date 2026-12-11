@@ -372,6 +372,7 @@
         const L = st.topic.learn || [], mal = it ? it.r.filter(x => !x.ok) : [];
         const idx = [...new Set(mal.map(x => L.findIndex(c => c.s && c.s === x.s)).filter(i => i >= 0))].sort((a, b) => a - b);
         st.__repasar = idx.length ? idx[0] : 0;
+        st.__malas = idx;
         $('rTitle').textContent = pass ? '¡Aprobaste!' : 'Casi... repasemos';
         $('rNota').textContent = fmtN(st.nota);
         $('rNota').style.color = pass ? '#81C784' : '#FF8A80';
@@ -630,7 +631,7 @@
   // ---------- 12) Pasar las láminas sin esperar el tiempo mínimo: SOLO Daniel Zunino (RUT 16.675.624-3), para revisar las charlas.
   //  · Los trabajadores esperan el tiempo mínimo en cada lámina nueva (también en charlas presenciales).
   //  · Excepción: el repaso de un tema que el trabajador YA APROBÓ (vigente) no espera.
-  //  · Excepción (11-12-2026): si reprobó y repite (2.º intento en adelante), repasa las láminas sin esperar.
+  //  · Excepción (11-12-2026): si reprobó y repite (2.º intento en adelante), solo espera en las láminas de lo que falló.
   //  · Las láminas que ya vio en ese mismo tema no vuelven a esperar (sección 6).
   try {
     if (typeof tiempoMinimo === 'function' && !tiempoMinimo.__solo) {
@@ -639,7 +640,11 @@
       tiempoMinimo = function (card) {
         if (esAdmin()) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) { b.disabled = false; b.textContent = b.textContent.replace(/ \(\d+\)$/, ''); } return; }
         if (st.repaso) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) b.disabled = false; return; }   // tema ya aprobado: repaso sin esperar
-        if ((st.attempts || 1) >= 2) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) { b.disabled = false; b.textContent = b.textContent.replace(/ \(\d+\)$/, ''); } return; }   // reprobó y vuelve a repasar: sin esperar el tiempo mínimo
+        if ((st.attempts || 1) >= 2) {   // reprobó y repite: solo espera en las láminas de las preguntas que falló
+          const mal = st.__malas || [];
+          if (mal.indexOf(st.li) < 0) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) { b.disabled = false; b.textContent = b.textContent.replace(/ \(\d+\)$/, ''); } return; }
+          const d0 = st.__done; st.__done = -1; try { return T1.apply(this, arguments); } finally { st.__done = d0; }
+        }
         const r = st.repaso, m = st.modal, pr = window.__pruebas;
         if (m === 'presencial') st.modal = 'distancia'; window.__pruebas = false;
         try { return T1.apply(this, arguments); } finally { st.repaso = r; st.modal = m; window.__pruebas = pr; }
