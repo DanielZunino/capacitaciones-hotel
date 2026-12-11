@@ -630,6 +630,7 @@
   // ---------- 12) Pasar las láminas sin esperar el tiempo mínimo: SOLO Daniel Zunino (RUT 16.675.624-3), para revisar las charlas.
   //  · Los trabajadores esperan el tiempo mínimo en cada lámina nueva (también en charlas presenciales).
   //  · Excepción: el repaso de un tema que el trabajador YA APROBÓ (vigente) no espera.
+  //  · Excepción (11-12-2026): si reprobó y repite (2.º intento en adelante), repasa las láminas sin esperar.
   //  · Las láminas que ya vio en ese mismo tema no vuelven a esperar (sección 6).
   try {
     if (typeof tiempoMinimo === 'function' && !tiempoMinimo.__solo) {
@@ -638,6 +639,7 @@
       tiempoMinimo = function (card) {
         if (esAdmin()) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) { b.disabled = false; b.textContent = b.textContent.replace(/ \(\d+\)$/, ''); } return; }
         if (st.repaso) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) b.disabled = false; return; }   // tema ya aprobado: repaso sin esperar
+        if ((st.attempts || 1) >= 2) { try { clearInterval(_minT); } catch (e) {} const b = document.getElementById('lNext'); if (b) { b.disabled = false; b.textContent = b.textContent.replace(/ \(\d+\)$/, ''); } return; }   // reprobó y vuelve a repasar: sin esperar el tiempo mínimo
         const r = st.repaso, m = st.modal, pr = window.__pruebas;
         if (m === 'presencial') st.modal = 'distancia'; window.__pruebas = false;
         try { return T1.apply(this, arguments); } finally { st.repaso = r; st.modal = m; window.__pruebas = pr; }
