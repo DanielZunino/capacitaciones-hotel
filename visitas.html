@@ -5,114 +5,168 @@
 <meta name="theme-color" content="#0E3962">
 <title>Introducción de seguridad para visitas · Hotel Salto del Laja</title>
 <style>
-:root{--navy:#0E3962;--gold:#D4A537;--green:#2E7D32;--red:#C62828;--cream:#F7F3E8}
+:root{--navy:#0E3962;--navy2:#14508d;--gold:#D4A537;--gold2:#F0CC6A;--green:#2E7D32;--red:#C62828;--cream:#F7F3E8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy)}
-.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff}
-header{background:var(--navy);color:#fff;padding:14px 16px 12px;border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:12px}
-header img{width:54px;height:54px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex:none}
-header b{display:block;font-size:19px;line-height:1.15}header span{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.4px}
-.prog{height:7px;background:#dfe5ee}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-main{flex:1;padding:16px 16px 8px}
-h2{margin:0 0 12px;font-size:21px}
-.lead{font-size:16px;line-height:1.4;margin:0 0 14px}
-.it{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:12px;margin-bottom:10px;font-size:16px;line-height:1.35}
-.it .ic{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
-.ok .ic{background:var(--green)}.no{background:#FBEAEA}.no .ic{background:var(--red)}.go .ic{background:var(--gold)}
-.no b{color:var(--red)}
+html,body{margin:0;background:#0b2c4d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy)}
+.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#fff,#f6f9fc)}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b2c4d 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:12px}
+header::after{content:"";position:absolute;inset:0 -40% 0 auto;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-20deg);animation:sh 7s ease-in-out infinite}
+@keyframes sh{0%,60%{transform:translateX(120%) skewX(-20deg)}100%{transform:translateX(-260%) skewX(-20deg)}}
+header img{width:54px;height:54px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex:none;box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(0,0,0,.35)}
+header b{display:block;font-size:19px;line-height:1.15;letter-spacing:.2px}header span{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.6px}
+.gl{height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+.prog{height:6px;background:#dfe5ee}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s;border-radius:0 6px 6px 0}
+#gd{margin:12px 16px 0;padding:10px 12px;display:flex;gap:10px;align-items:center;min-height:66px;font-size:15px;line-height:1.3;font-weight:600;background:linear-gradient(135deg,#EAF2FB,#fff);border:1px solid #cfdcec;border-left:6px solid var(--gold);border-radius:14px;box-shadow:0 3px 10px rgba(14,57,98,.08)}
+#gd small{display:block;color:#6b7f95;font-weight:700;letter-spacing:.5px;font-size:11.5px;margin-bottom:2px}
+#gd button{flex:none;border:0;background:linear-gradient(135deg,var(--navy2),var(--navy));border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(14,57,98,.35)}
+main{flex:1;padding:14px 16px 8px}
+main{animation:fi .3s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+h2{margin:0 0 12px;font-size:22px;letter-spacing:-.2px}
+.lead{font-size:16px;line-height:1.45;margin:0 0 14px}
+.hero{margin:0 0 12px;box-shadow:0 6px 18px rgba(14,57,98,.25);border-radius:18px}
+.wb{font-size:23px;line-height:1.2;font-weight:800;margin:0 0 8px;background:linear-gradient(90deg,var(--navy),var(--navy2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:flex;align-items:center;justify-content:center;width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#e6eef7);box-shadow:0 6px 16px rgba(14,57,98,.2),inset 0 0 0 3px #fff}
+.it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e1e9f2;border-left:6px solid var(--gold);border-radius:14px;padding:9px 12px 9px 9px;margin-bottom:9px;font-size:16px;line-height:1.3;box-shadow:0 2px 8px rgba(14,57,98,.07)}
+.it.ok{border-left-color:var(--green)}.it.no{border-left-color:var(--red)}.it.no b{color:var(--red)}
+.tile{flex:none;width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff,#e9f0f8);box-shadow:inset 0 0 0 1px #d6e2ef}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;border:0;border-radius:12px;padding:12px 4px;font-size:14.5px;font-weight:800;color:#fff;opacity:.45;font-family:inherit}
-.tabs button.on{opacity:1;box-shadow:0 0 0 3px var(--navy) inset}
-.tabs .t1{background:var(--gold)}.tabs .t2{background:var(--red)}.tabs .t3{background:var(--green)}
-.pan{min-height:280px}
-.step{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:12px;margin-bottom:10px;font-size:16px;line-height:1.35}
-.step .n{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.tel{background:var(--navy);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:800;font-size:15.5px;margin-top:4px}.tel em{font-style:normal;color:var(--gold)}
+.tabs button{flex:1;border:0;border-radius:12px;padding:12px 4px;font-size:14px;font-weight:800;color:#fff;opacity:.5;font-family:inherit;letter-spacing:.3px}
+.tabs button.on{opacity:1;box-shadow:0 0 0 3px var(--navy) inset,0 4px 10px rgba(0,0,0,.2)}
+.tabs .t1{background:linear-gradient(135deg,#E3B845,#C9962A)}.tabs .t2{background:linear-gradient(135deg,#E04848,#B71C1C)}.tabs .t3{background:linear-gradient(135deg,#43A047,#2E7D32)}
+.ban{display:flex;justify-content:space-around;gap:6px;border-radius:16px;color:#fff;padding:10px 6px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.ban div{flex:1;text-align:center;font-size:11.5px;font-weight:800;line-height:1.15;letter-spacing:.3px}
+.ban .pi{background:#fff;border-radius:14px;width:60px;height:60px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
+.pan{min-height:270px}
+.step{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e1e9f2;border-radius:14px;padding:11px 12px;margin-bottom:9px;font-size:16px;line-height:1.35;box-shadow:0 2px 8px rgba(14,57,98,.07)}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tel{background:linear-gradient(135deg,#0b2c4d,var(--navy2));color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:800;font-size:15.5px;margin-top:4px}.tel em{font-style:normal;color:var(--gold2)}
 .q{font-size:18px;font-weight:800;margin:0 0 12px;line-height:1.3}
-.op{display:block;width:100%;text-align:left;border:2px solid #c9d3e0;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;font-size:16px;font-family:inherit;color:var(--navy);line-height:1.3}
+.op{display:block;width:100%;text-align:left;border:2px solid #c9d3e0;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;font-size:16px;font-family:inherit;color:var(--navy);line-height:1.3;box-shadow:0 2px 6px rgba(14,57,98,.06)}
 .op.g{border-color:var(--green);background:#E6F3E7}.op.b{border-color:var(--red);background:#FBEAEA}
 .fb{min-height:64px;font-size:15.5px;line-height:1.4;padding:10px 12px;border-radius:12px}
 .fb.g{background:#E6F3E7}.fb.b{background:#FBEAEA}
+.gc{background:radial-gradient(circle at 50% 30%,#fff,var(--cream));border:1px solid #eadfc2;border-radius:20px;padding:16px 12px;text-align:center;margin-bottom:12px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(14,57,98,.1)}
+.gc b{font-size:19px;line-height:1.25}
+.gb{display:flex;gap:10px;margin-bottom:12px}.gb button{flex:1;border:0;border-radius:14px;padding:15px 6px;font-size:16px;font-weight:800;font-family:inherit;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 10px rgba(0,0,0,.2)}.gb .y{background:linear-gradient(135deg,#43A047,#2E7D32)}.gb .n{background:linear-gradient(135deg,#E04848,#B71C1C)}.gb button:disabled{opacity:.35;box-shadow:none}
+.sc{display:inline-block;background:var(--navy);color:var(--gold2);border-radius:20px;padding:4px 12px;font-weight:800;font-size:14px}
 label{display:block;font-weight:700;margin:10px 0 4px;font-size:15px}
-input{width:100%;border:2px solid #c9d3e0;border-radius:12px;padding:13px;font-size:17px;font-family:inherit;color:var(--navy)}
-.cons{border:3px solid var(--green);border-radius:16px;padding:16px;text-align:center;background:#F3FAF3;margin-top:14px}
-.cons h3{margin:0 0 6px;color:var(--green);font-size:20px}.cons p{margin:4px 0;font-size:16px}
-footer{padding:10px 16px 16px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e8ef}
-footer button{flex:1;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:800;font-family:inherit}
-#bPrev{flex:0 0 32%;background:#e3e8ef;color:var(--navy)}#bNext{background:var(--gold);color:var(--navy)}
-#bNext:disabled{opacity:.35}
-.small{font-size:12.5px;color:#5b6b80;text-align:center;padding:0 16px 8px}
-#gd{background:#FFF8E1;border:2px solid var(--gold);border-radius:14px;margin:0 16px;padding:10px 12px;display:flex;gap:10px;align-items:center;min-height:68px;font-size:15px;line-height:1.3;font-weight:600}
-#gd b{color:#8a6500}#gd button{flex:none;border:0;background:var(--navy);color:#fff;border-radius:50%;width:40px;height:40px;font-size:18px}
-@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-.hero{font-size:64px;line-height:1;text-align:center;margin:0 0 6px;animation:pop .35s ease-out}
-.it .ic{font-size:21px;background:#fff!important;box-shadow:0 0 0 2px rgba(14,57,98,.15)}.ban{border-radius:14px;color:#fff;font-weight:800;text-align:center;padding:12px 8px;font-size:15px;line-height:1.5;margin-bottom:12px}
-.gc{background:var(--cream);border-radius:18px;padding:18px 12px;text-align:center;margin-bottom:12px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.gc .e{font-size:58px;line-height:1}.gc b{font-size:19px}
-.gb{display:flex;gap:10px;margin-bottom:12px}.gb button{flex:1;border:0;border-radius:14px;padding:16px 6px;font-size:16px;font-weight:800;font-family:inherit;color:#fff}.gb .y{background:var(--green)}.gb .n{background:var(--red)}.gb button:disabled{opacity:.35}
-.sc{display:inline-block;background:var(--navy);color:var(--gold);border-radius:20px;padding:4px 12px;font-weight:800;font-size:14px}
-@keyframes pu{0%{box-shadow:0 0 0 0 rgba(212,165,55,.9)}100%{box-shadow:0 0 0 14px rgba(212,165,55,0)}}
-#bNext:not(:disabled){animation:pu 1.4s infinite}
+input{width:100%;border:2px solid #c9d3e0;border-radius:12px;padding:13px;font-size:17px;font-family:inherit;color:var(--navy);background:#fff}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,165,55,.25)}
 .err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:6px}
-#fc{width:100%;height:170px;border:2px solid #c9d3e0;border-radius:14px;background:#fff;touch-action:none;display:block}
+#fc{width:100%;height:170px;border:2px dashed #9fb3c9;border-radius:14px;background:#fff;touch-action:none;display:block}
 .lnk{border:0;background:none;color:var(--navy);text-decoration:underline;font-size:15px;font-family:inherit;padding:8px 0}
-.pv{width:100%;max-width:300px;display:block;margin:10px auto;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
-@media print{header,footer,.prog,.small{display:none}}
+.pv{width:100%;max-width:300px;display:block;margin:10px auto;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+footer{padding:10px 16px 16px;display:flex;gap:10px;position:sticky;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-top:1px solid #e3e8ef}
+footer button{flex:1;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:800;font-family:inherit;position:relative;overflow:hidden}
+#bPrev{flex:0 0 32%;background:#e3e8ef;color:var(--navy)}
+#bNext{background:linear-gradient(180deg,#F0CC6A,#D4A537 55%,#C4922A);color:var(--navy);box-shadow:0 4px 12px rgba(212,165,55,.55),inset 0 1px 0 rgba(255,255,255,.7)}
+#bNext:not(:disabled)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:bs 3.2s ease-in-out infinite}
+@keyframes bs{0%,55%{left:-60%}100%{left:130%}}
+#bNext:disabled{opacity:.35;box-shadow:none}
+.small{font-size:12.5px;color:#5b6b80;text-align:center;padding:0 16px 8px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media print{header,footer,.prog,.small,.gl{display:none}}
 </style></head><body>
 <div class="app">
 <header><img src="logo-hotel.jpg" alt="Hotel Salto del Laja"><div><b>Introducción de seguridad</b><span>VISITAS · HOTEL SALTO DEL LAJA</span></div></header>
-<div class="prog"><i id="pg"></i></div>
+<div class="gl"></div><div class="prog"><i id="pg"></i></div>
 <div id="gd"></div>
 <main id="m"></main>
 <div class="small">Integra Prevención SpA · Asesoría en prevención de riesgos</div>
 <footer><button id="bPrev" type="button">Atrás</button><button id="bNext" type="button">Siguiente</button></footer>
 </div>
+<canvas id="cf"></canvas>
 <script>
 (function(){
+
+var N='#0E3962',G='#D4A537',R='#C62828',GR='#2E7D32',BL='#5AA9E6';
+function sv(b,sz){return '<svg viewBox="0 0 64 64" width="'+(sz||36)+'" height="'+(sz||36)+'" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+b+'</svg>'}
+var P=function(d,c,w){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"/>'};
+var IC={};
+IC.registro=sv('<rect x="14" y="10" width="36" height="46" rx="5" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><rect x="23" y="5" width="18" height="10" rx="3" fill="'+G+'" stroke="'+N+'" stroke-width="2.5"/>'+P('M22 28h20M22 36h20M22 44h12',N)+P('M22 28l2 2 3-4',GR,2.5));
+IC.credencial=sv('<rect x="14" y="7" width="36" height="50" rx="6" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><rect x="26" y="12" width="12" height="4" rx="2" fill="'+N+'"/><circle cx="32" cy="30" r="8" fill="'+G+'"/><path d="M18 52q14-18 28 0z" fill="'+N+'"/>');
+IC.acomp=sv('<circle cx="23" cy="22" r="8" fill="'+N+'"/><path d="M7 54q0-20 16-20t16 20z" fill="'+N+'"/><circle cx="43" cy="25" r="7" fill="'+G+'"/><path d="M30 54q0-17 13-17t13 17z" fill="'+G+'"/>');
+IC.cocina=sv('<circle cx="21" cy="25" r="9" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><circle cx="32" cy="20" r="11" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><circle cx="43" cy="25" r="9" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><rect x="18" y="29" width="28" height="22" rx="3" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><rect x="18" y="43" width="28" height="8" fill="'+G+'" stroke="'+N+'" stroke-width="2.5"/>');
+IC.bodega=sv('<rect x="6" y="34" width="24" height="22" fill="#D9A868" stroke="'+N+'" stroke-width="2.5"/><rect x="34" y="34" width="24" height="22" fill="#D9A868" stroke="'+N+'" stroke-width="2.5"/><rect x="20" y="10" width="26" height="22" fill="#E6B87A" stroke="'+N+'" stroke-width="2.5"/>'+P('M6 43h24M34 43h24M20 19h26','#9b6a2f',3));
+IC.fuego=sv('<path d="M32 4c5 10 18 14 18 30a18 18 0 0 1-36 0c0-9 5-13 8-20 4 4 4 8 7 10 2-7 0-14 3-20z" fill="#F28C28"/><path d="M32 26c3 6 10 8 10 17a10 10 0 0 1-20 0c0-5 3-7 5-11 2 2 3 4 5 5 1-4 0-7 0-11z" fill="#FFD43B"/>');
+IC.lavan=sv('<rect x="11" y="6" width="42" height="52" rx="7" fill="#E8EEF5" stroke="'+N+'" stroke-width="2.5"/><circle cx="32" cy="37" r="15" fill="#fff" stroke="'+N+'" stroke-width="2.5"/><circle cx="32" cy="37" r="10" fill="'+BL+'"/>'+P('M24 37q4-4 8 0t8 0','#fff',2.5)+'<circle cx="20" cy="15" r="2.5" fill="'+N+'"/><rect x="28" y="12" width="18" height="6" rx="3" fill="#cfd8e3"/>');
+(function(){var t='';for(var k=0;k<8;k++)t+='<rect x="28" y="4" width="8" height="10" rx="2" fill="'+N+'" transform="rotate('+(k*45)+' 32 32)"/>';IC.taller=sv(t+'<circle cx="32" cy="32" r="17" fill="'+N+'"/><circle cx="32" cy="32" r="7" fill="#fff"/><circle cx="32" cy="32" r="3" fill="'+G+'"/>')})();
+IC.tablero=sv('<rect x="13" y="6" width="38" height="52" rx="5" fill="#8da0b5" stroke="'+N+'" stroke-width="2.5"/><rect x="18" y="11" width="28" height="42" rx="2" fill="#EAF0F6"/><path d="M36 14L23 36h9l-4 15 15-23h-9z" fill="'+G+'" stroke="'+N+'" stroke-width="2" stroke-linejoin="round"/>');
+IC.recep=sv('<path d="M12 44a20 20 0 0 1 40 0z" fill="'+G+'" stroke="'+N+'" stroke-width="2.5"/><rect x="8" y="44" width="48" height="8" rx="3" fill="'+N+'"/><rect x="29" y="14" width="6" height="8" rx="2" fill="'+N+'"/><circle cx="32" cy="13" r="4" fill="'+N+'"/>'+P('M20 38q2-8 8-11','#fff',3));
+var CASC='<rect x="4" y="6" width="56" height="52" rx="8" fill="#CFE9FF"/><path d="M22 6h20v36H22z" fill="#fff"/>'+P('M27 9v28M32 9v32M37 9v28','#8CC7F5',2.5)+'<path d="M4 46q11-9 20-4v16H4zM40 42q11-5 20 4v12H40z" fill="#7C8C99"/><rect x="22" y="42" width="20" height="16" fill="'+BL+'"/>'+P('M26 46q3-2 6 0t6 0','#fff',2);
+IC.mirador=sv(CASC+'<rect x="4" y="47" width="56" height="4" fill="'+N+'"/>'+P('M12 51v7M32 51v7M52 51v7',N,3.5));
+IC.borde=sv(CASC+'<circle cx="49" cy="17" r="12" fill="'+R+'" stroke="#fff" stroke-width="2.5"/><rect x="42" y="15" width="14" height="4.5" fill="#fff"/>'+P('M12 51h20',N,3.5));
+IC.sala=sv('<rect x="7" y="9" width="50" height="32" rx="3" fill="#fff" stroke="'+N+'" stroke-width="2.5"/>'+P('M14 18h22M14 25h32M14 32h18',G,3.5)+'<path d="M32 41v15M20 57l12-16 12 16" stroke="'+N+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+IC.camine=sv(P('M5 56h14V44h14V32h14V20h10','#8da0b5',4)+P('M8 44l44-28',G,3)+'<circle cx="33" cy="14" r="5.5" fill="'+N+'"/>'+P('M33 21v11M33 25l-8 6M33 25l8-5M33 32l-5 11M33 32l8 7',N,4));
+IC.aviso=sv('<path d="M32 6L59 54H5z" fill="'+G+'" stroke="'+N+'" stroke-width="3" stroke-linejoin="round"/><rect x="29.5" y="23" width="5" height="17" rx="2.5" fill="'+N+'"/><circle cx="32" cy="47" r="3.2" fill="'+N+'"/>');
+IC.familia=sv('<circle cx="21" cy="12" r="6" fill="'+N+'"/>'+P('M21 19v19M21 24l-9 9M21 24l12 8M21 38l-6 16M21 38l7 16',N,4)+'<circle cx="46" cy="27" r="5" fill="'+G+'"/>'+P('M46 33v13M46 37l-10 4M46 37l7 6M46 46l-5 9M46 46l5 9',G,3.6));
+IC.nofumar=sv('<circle cx="32" cy="32" r="25" fill="#fff" stroke="'+R+'" stroke-width="5"/><rect x="13" y="29" width="29" height="7" fill="'+N+'"/><rect x="13" y="29" width="8" height="7" fill="'+G+'"/>'+P('M47 27q4-4 0-9','#8da0b5',3)+P('M15 49L49 15',R,5));
+IC.extintor=sv('<rect x="20" y="22" width="24" height="36" rx="9" fill="'+R+'" stroke="'+N+'" stroke-width="2.5"/><rect x="26" y="13" width="12" height="10" rx="2" fill="'+N+'"/>'+P('M38 16h9l7 9',N,3)+'<rect x="20" y="35" width="24" height="11" fill="#fff"/>'+P('M16 17l10 5',N,3));
+IC.auto=sv('<path d="M5 41l6-14q2-5 8-5h25q6 0 9 5l8 14v8H5z" fill="#5C7EA3" stroke="'+N+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 27h14v11H11zM33 27h13l6 11H33z" fill="#CFE9FF"/><circle cx="19" cy="50" r="7" fill="'+N+'"/><circle cx="48" cy="50" r="7" fill="'+N+'"/><circle cx="19" cy="50" r="2.8" fill="#fff"/><circle cx="48" cy="50" r="2.8" fill="#fff"/>');
+IC.sismo=sv('<rect x="6" y="20" width="52" height="7" rx="2" fill="#9b6a2f"/>'+P('M11 27v29M53 27v29','#9b6a2f',4.5)+'<circle cx="32" cy="42" r="5.5" fill="'+N+'"/>'+P('M21 46Q32 28 43 46',G,4.5)+P('M32 47v6M32 53l-7 4M32 53l8 4',N,4)+P('M3 12q5-5 0-10M61 12q-5-5 0-10',R,3));
+IC.escudo=sv('<path d="M32 5l21 8v17c0 15-9 23-21 29C20 53 11 45 11 30V13z" fill="'+N+'"/>'+P('M21 32l8 8 15-17',G,5.5));
+IC.mano=sv('<rect x="17" y="30" width="30" height="24" rx="9" fill="'+G+'" stroke="'+N+'" stroke-width="2.5"/><rect x="17" y="12" width="6.5" height="26" rx="3.2" fill="'+G+'" stroke="'+N+'" stroke-width="2.2"/><rect x="24.5" y="8" width="6.5" height="30" rx="3.2" fill="'+G+'" stroke="'+N+'" stroke-width="2.2"/><rect x="32" y="8" width="6.5" height="30" rx="3.2" fill="'+G+'" stroke="'+N+'" stroke-width="2.2"/><rect x="39.5" y="12" width="6.5" height="26" rx="3.2" fill="'+G+'" stroke="'+N+'" stroke-width="2.2"/><rect x="12" y="34" width="6.5" height="16" rx="3.2" transform="rotate(-25 15 42)" fill="'+G+'" stroke="'+N+'" stroke-width="2.2"/>'+'<rect x="17" y="32" width="30" height="14" rx="6" fill="'+G+'"/>');
+IC.fuego2=IC.fuego;
+IC.mega=sv('<path d="M9 25l28-13v40L9 39z" fill="'+G+'" stroke="'+N+'" stroke-width="2.5" stroke-linejoin="round"/><rect x="9" y="25" width="9" height="14" fill="'+N+'"/>'+P('M43 24q9 8 0 16M49 18q14 14 0 28',N,3));
+IC.evac=sv('<rect x="5" y="9" width="54" height="46" rx="7" fill="'+GR+'"/><circle cx="29" cy="22" r="4.5" fill="#fff"/>'+P('M29 28l-5 11 7 5v9M29 30l9 3 4-5M24 39l-8 2M32 44l8 7','#fff',4)+P('M46 18h7v30h-7','#fff',3)+P('M40 33h8M45 29l4 4-4 4','#fff',2.6));
+IC.zona=sv('<rect x="5" y="5" width="54" height="54" rx="7" fill="'+GR+'"/><path d="M25 10h14l-7 10zM25 54h14l-7-10zM10 25v14l10-7zM54 25v14l-10-7z" fill="#fff"/><circle cx="27" cy="27" r="3.4" fill="#fff"/><circle cx="37" cy="27" r="3.4" fill="#fff"/>'+P('M27 31v9M22 34h10M37 31v9M32 34h10','#fff',2.8));
+IC.gatea=sv('<circle cx="14" cy="40" r="6" fill="'+N+'"/>'+P('M20 42h24M44 42l8 12M26 42l-5 12',N,5.5)+'<circle cx="18" cy="13" r="8" fill="#CDD5DE"/><circle cx="31" cy="9" r="10" fill="#DDE3EA"/><circle cx="46" cy="14" r="8" fill="#CDD5DE"/>');
+IC.noreg=sv('<circle cx="32" cy="32" r="25" fill="#fff" stroke="'+R+'" stroke-width="5"/>'+P('M45 32H20M29 22L19 32l10 10',N,5)+P('M15 49L49 15',R,5));
+IC.escucha='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+IC.ok='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+IC.no='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var HERO='<svg viewBox="0 0 360 168" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;border-radius:18px"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC9F5"/><stop offset="1" stop-color="#FFF3D1"/></linearGradient><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#CFE9FF"/></linearGradient></defs><rect width="360" height="168" fill="url(#sk)"/><circle cx="296" cy="38" r="20" fill="#FFD66B"/><circle cx="296" cy="38" r="30" fill="#FFD66B" opacity=".25"/><path d="M0 120L50 78l40 30 46-46 50 52 30-24 50 36 44-34 50 36v40H0z" fill="#6E8FB0"/><path d="M0 138L40 104l38 26 50-40 48 42 30-22 42 32 46-34 66 40v22H0z" fill="#2F5E8C"/><path d="M146 92h66v62h-66z" fill="url(#wf)"/><path d="M158 94v56M170 94v60M182 94v52M194 94v58M204 94v54" stroke="#9CCDF2" stroke-width="3" stroke-linecap="round"/><ellipse cx="179" cy="156" rx="56" ry="10" fill="#fff" opacity=".85"/><path d="M0 148h360v20H0z" fill="#1d4a78"/><path d="M0 154q60-8 120 0t120 0 120 0v14H0z" fill="#0E3962"/><rect x="18" y="64" width="86" height="82" fill="#F7F3E8" stroke="#0E3962" stroke-width="3"/><path d="M10 66L61 34l51 32z" fill="#0E3962"/><path d="M10 66h102" stroke="#D4A537" stroke-width="3"/><g fill="#D4A537" stroke="#0E3962" stroke-width="2"><rect x="28" y="78" width="14" height="16"/><rect x="52" y="78" width="14" height="16"/><rect x="76" y="78" width="14" height="16"/><rect x="28" y="106" width="14" height="16"/><rect x="76" y="106" width="14" height="16"/></g><rect x="50" y="104" width="22" height="42" fill="#0E3962"/><circle cx="68" cy="126" r="1.8" fill="#D4A537"/><g fill="#2E7D32"><path d="M118 146l12-34 12 34z"/><path d="M128 146l10-28 10 28z" opacity=".85"/><path d="M262 146l12-38 12 38z"/><path d="M280 146l10-30 10 30z" opacity=".85"/><path d="M308 146l11-34 11 34z"/></g><g fill="#5b3a1a"><rect x="128" y="146" width="4" height="8"/><rect x="272" y="146" width="4" height="8"/><rect x="316" y="146" width="4" height="8"/></g></svg>';
+
+
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyFS6WzpLIyS8na1YvNxEad80nYTJVtlfaW7pb8qDjv58bGnLPFr8WKlDHYpBAERELUfQ/exec';
 var $=function(i){return document.getElementById(i)};
 var Q=[
- {q:'Está en un sismo. ¿Qué hace durante el movimiento?',o:['Salgo corriendo mientras se mueve todo','Me agacho, me cubro y me afirmo, lejos de los ventanales','Me asomo a la ventana a mirar'],a:1,w:'Agacharse, cubrirse y afirmarse lo protege de objetos que caen. Evacue con calma cuando el movimiento termine.'},
+ {q:'Está en un sismo. ¿Qué hace durante el movimiento?',o:['Salgo corriendo mientras se mueve todo','Me agacho, me cubro y me afirmo, lejos de los ventanales','Me asomo a la ventana a mirar'],a:1,w:'Agacharse, cubrirse y afirmarse lo protege de objetos que caen. Evacúe con calma cuando el movimiento termine.'},
  {q:'Hay humo en un pasillo. ¿Cómo evacúa?',o:['Por la vía de evacuación, agachado y sin correr','Me quedo en mi lugar esperando que pase','Vuelvo por mis cosas y luego salgo'],a:0,w:'El humo sube: avance agachado por la vía señalizada. Nunca regrese por pertenencias.'},
  {q:'Quiere conocer la cocina del hotel. ¿Qué hace?',o:['Entro si la puerta está abierta','Pido autorización y voy acompañado por personal del hotel','Entro rápido y salgo'],a:1,w:'Las áreas de servicio tienen riesgos propios: solo se ingresa con autorización y acompañamiento.'},
  {q:'Está en el mirador de las cascadas. ¿Qué hace?',o:['Me acerco al borde para sacar una buena foto','Respeto las distancias de seguridad y la señalización','Paso la baranda para ver mejor'],a:1,w:'Las barandas y la señalización marcan hasta dónde es seguro llegar. Respételas siempre.'}
 ];
+var G=[{t:'La recepción del hotel',ic:'recep',ok:true,w:'Es zona de público: puede estar ahí.'},{t:'La cocina',ic:'cocina',ok:false,w:'Es un área de servicio: solo con autorización y acompañado.'},{t:'El mirador de las cascadas, detrás de la baranda',ic:'mirador',ok:true,w:'Mire desde la zona habilitada y respete la señalización.'},{t:'Pasar la baranda, cerca del borde de la cascada',ic:'borde',ok:false,w:'Respete las distancias de seguridad: la baranda marca el límite.'},{t:'La sala de calderas',ic:'fuego',ok:false,w:'Es una zona restringida: no se ingresa sin autorización.'},{t:'La sala donde será su capacitación',ic:'sala',ok:true,w:'Es el lugar de su actividad: puede ingresar.'}];
 var E={t1:['Agáchese, cúbrase y afírmese, lejos de ventanales y objetos que puedan caer.','Cuando el movimiento termine, evacúe con calma.','Siga al personal del hotel hasta la zona de seguridad.'],
  t2:['Avise de inmediato al personal del hotel o llame al 132.','Salga por la vía de evacuación, sin correr. Con humo, avance agachado.','No intente apagar el fuego si no está capacitado.'],
  t3:['Siga al personal y la señalética de color verde.','Permanezca en la zona de seguridad hasta que el coordinador de la emergencia lo indique.','No regrese a buscar pertenencias.']};
-var COL={t1:'#D4A537',t2:'#C62828',t3:'#2E7D32'};
-var G=[{t:'La recepción del hotel',e:'🛎️',ok:true,w:'Es zona de público: puede estar ahí.'},{t:'La cocina',e:'🍳',ok:false,w:'Es un área de servicio: solo con autorización y acompañado.'},{t:'El mirador de las cascadas, detrás de la baranda',e:'🌊',ok:true,w:'Mire desde la zona habilitada y respete la señalización.'},{t:'Pasar la baranda, cerca del borde de la cascada',e:'🚧',ok:false,w:'Respete las distancias de seguridad: la baranda marca el límite.'},{t:'La sala de calderas',e:'🔥',ok:false,w:'Es una zona restringida: no se ingresa sin autorización.'},{t:'La sala donde será su capacitación',e:'🎓',ok:true,w:'Es el lugar de su actividad: puede ingresar.'}];
+var BAN={t1:[['sismo','AGÁCHESE'],['escudo','CÚBRASE'],['mano','AFÍRMESE']],t2:[['mega','AVISE'],['evac','SALGA SIN CORRER'],['gatea','AGACHADO CON HUMO']],t3:[['evac','SIGA LA SEÑAL VERDE'],['zona','ZONA DE SEGURIDAD'],['noreg','NO REGRESE']]};
+var COL={t1:'#C9962A',t2:'#C62828',t3:'#2E7D32'};
 var QI=5, QN=Q.length, ID=QI+QN, IF=ID+1, N=IF+1;
-var gi=0, gok=0, gres={}, i=0, tab='t1', resp={}, nom='', rut='', emp='', firmada=false, done=null, voz=false;
-var GUIA=['Lea con calma y toque «Siguiente» cuando termine.','Estas son las zonas donde no puede entrar sin autorización. Toque «Siguiente».','Juego rápido: toque «Puedo entrar» o «No puedo entrar» según el lugar.','Lea los consejos. Fíjese en el aviso de las cascadas. Luego toque «Siguiente».','Toque cada pestaña (sismo, incendio, evacuación) y lea los pasos. Luego toque «Siguiente».','','','','','Escriba su nombre completo, su RUT y su empresa. Luego toque «Siguiente».','Firme con el dedo dentro del recuadro. Si se equivoca, toque «Borrar firma». Luego toque «Generar mi credencial».'];
-function it(c,s,h){return '<div class="it '+c+'"><div class="ic">'+s+'</div><div>'+h+'</div></div>'}
-function hero(e){return '<div class="hero">'+e+'</div>'}
+var gi=0,gok=0,gres={},i=0,tab='t1',resp={},nom='',rut='',emp='',firmada=false,done=null;
+var GUIA=['Lea con calma y toque «Siguiente» cuando termine.','Estas son las zonas donde no puede entrar sin autorización. Toque «Siguiente».','','Lea los consejos. Fíjese en el aviso de las cascadas. Luego toque «Siguiente».','Toque cada pestaña (sismo, incendio, evacuación) y lea los pasos. Luego toque «Siguiente».','','','','','Escriba su nombre completo, su RUT y su empresa. Luego toque «Siguiente».','Firme con el dedo dentro del recuadro. Si se equivoca, toque «Borrar firma». Luego toque «Generar mi credencial».'];
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function it(c,ico,h){return '<div class="it '+c+'"><div class="tile">'+IC[ico]+'</div><div>'+h+'</div></div>'}
+function badge(ico){return '<div class="badge">'+IC[ico].replace('width="36" height="36"','width="62" height="62"')+'</div>'}
 function rutOk(r){r=String(r).replace(/[^0-9kK]/g,'').toUpperCase();if(r.length<8||r.length>9)return false;var cu=r.slice(0,-1),dv=r.slice(-1),su=0,m=2;for(var k=cu.length-1;k>=0;k--){su+=+cu[k]*m;m=m===7?2:m+1}var e=11-(su%11),d=e===11?'0':e===10?'K':String(e);return d===dv}
 function rutFmt(r){r=String(r).replace(/[^0-9kK]/g,'').toUpperCase();if(r.length<2)return r;var c=r.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return c+'-'+r.slice(-1)}
+
 function guia(){
-  var t=GUIA[i]||'';
+  var t=GUIA[i]||'',paso=(done?N:i+1);
   if(done)t='¡Listo! Toque «Descargar mi credencial» y muéstrela en recepción.';
   else if(i===2){t=gres[gi]===undefined?'Lugar '+(gi+1)+' de '+G.length+': ¿puede entrar? Toque su respuesta.':'Lea la explicación y toque «Siguiente».'}
   else if(i>=QI&&i<ID){var k=i-QI;t=resp[k]===undefined?'Pregunta '+(k+1)+' de '+QN+': toque la respuesta que crea correcta.':'Lea la explicación y toque «Siguiente».'}
-  $('gd').innerHTML='<div><b>Paso '+(done?N:i+1)+' de '+N+'</b><br>'+t+'</div><button type="button" id="vz" aria-label="Escuchar">🔊</button>';
+  $('gd').innerHTML='<div><small>PASO '+paso+' DE '+N+'</small>'+t+'</div><button type="button" id="vz" aria-label="Escuchar">'+IC.escucha+'</button>';
   $('vz').onclick=function(){leer(t.replace(/«|»/g,''))};
 }
 function leer(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
 function render(){
   var h='';
   if(done){
     h='<h2>Su credencial está lista</h2><img class="pv" alt="Credencial de visita" src="'+done.url+'"><div class="fb '+(done.est==='ok'?'g':done.est==='err'?'b':'')+'" id="est">'+done.txt+'</div>';
     $('m').innerHTML=h;$('pg').style.width='100%';$('bPrev').style.visibility='hidden';$('bNext').textContent='Descargar mi credencial';$('bNext').disabled=false;guia();return;
   }
-  if(i===0){h=hero('🏨')+'<h2>Le damos la bienvenida</h2><p class="lead">Antes de su capacitación, esta breve introducción le indica cómo moverse con seguridad en el hotel y qué hacer ante una emergencia. Dura unos minutos y al final recibirá su credencial de visita.</p>'+it('ok','📝','<b>Regístrese</b> en recepción antes de ingresar.')+it('ok','🪪','<b>Credencial visible</b> durante toda su visita.')+it('ok','🤝','<b>Siempre acompañado</b> por personal del hotel en áreas de servicio.')}
-  else if(i===1){h=hero('⛔')+'<h2>Sin autorización, no ingrese a</h2>'+[['🍳','Cocina'],['📦','Bodegas'],['🔥','Calderas y sala de máquinas'],['🧺','Lavandería'],['🔧','Talleres'],['⚡','Tableros eléctricos']].map(function(z){return it('no',z[0],'<b>'+z[1]+'</b>')}).join('')}
-  else if(i===2){var gr=gres[gi],g=G[gi];h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">¿Puede entrar?</h2><span class="sc">'+(gi+1)+' / '+G.length+'</span></div><div class="gc"><div class="e">'+g.e+'</div><b>'+g.t+'</b></div><div class="gb"><button type="button" class="y" data-g="1" '+(gr!==undefined?'disabled':'')+'>✔ Puedo entrar</button><button type="button" class="n" data-g="0" '+(gr!==undefined?'disabled':'')+'>✖ No puedo entrar</button></div><div class="fb '+(gr===undefined?'':(gr===g.ok?'g':'b'))+'">'+(gr===undefined?'':(gr===g.ok?'<b>¡Correcto!</b> ':'<b>No era esa.</b> ')+g.w)+'</div>'}
-  else if(i===3){h=hero('🌊')+'<h2>Durante su visita</h2>'+it('go','🌊','<b>Al mirar las cascadas, respete las distancias de seguridad y la señalización.</b>')+[['🚶','Camine sin correr y use los pasamanos en escaleras.'],['⚠️','Respete la señalética: piso mojado, desniveles y zonas demarcadas.'],['👨‍👩‍👧','Si viene con menores, manténgalos siempre a su lado.'],['🚭','No fume ni encienda fuego fuera de las zonas autorizadas.'],['🧯','No manipule equipos, tableros ni extintores, salvo en una emergencia.'],['🚗','Estacione en lugares demarcados y conduzca despacio: hay peatones.']].map(function(t){return it('go',t[0],t[1])}).join('')}
-  else if(i===4){var BAN={t1:'⬇️ AGÁCHESE · 🛡️ CÚBRASE · ✊ AFÍRMESE',t2:'📣 AVISE · 🚶 SALGA SIN CORRER · 🙇 AGACHADO CON HUMO',t3:'🟢 SIGA LA SEÑAL VERDE · 📍 ZONA DE SEGURIDAD · 🚫 NO REGRESE'};h='<h2>Si hay una emergencia, mantenga la calma</h2><div class="tabs"><button type="button" class="t1 '+(tab==='t1'?'on':'')+'" data-t="t1">SISMO</button><button type="button" class="t2 '+(tab==='t2'?'on':'')+'" data-t="t2">INCENDIO</button><button type="button" class="t3 '+(tab==='t3'?'on':'')+'" data-t="t3">EVACUACIÓN</button></div><div class="ban" style="background:'+COL[tab]+'">'+BAN[tab]+'</div><div class="pan">'+E[tab].map(function(s,k){return '<div class="step"><div class="n" style="background:'+COL[tab]+'">'+(k+1)+'</div><div>'+s+'</div></div>'}).join('')+'<div class="tel"><em>EMERGENCIAS</em> · SAMU 131 · Bomberos 132 · Carabineros 133</div></div><p class="lead" style="font-size:14px;margin-top:10px">La zona de seguridad y las vías de evacuación están señalizadas; el personal del hotel le indicará dónde están.</p>'}
+  if(i===0){h='<div class="hero">'+HERO+'</div><div class="wb">¡Le damos la bienvenida al Hotel Salto del Laja!</div><p class="lead">Antes de su capacitación, una breve introducción para que su visita sea segura. Al final recibirá su credencial.</p>'+it('ok','registro','<b>Regístrese</b> en recepción antes de ingresar.')+it('ok','credencial','<b>Credencial visible</b> durante toda su visita.')+it('ok','acomp','<b>Siempre acompañado</b> por personal del hotel en áreas de servicio.')}
+  else if(i===1){h='<h2>Sin autorización, no ingrese a</h2>'+[['cocina','Cocina'],['bodega','Bodegas'],['fuego','Calderas y sala de máquinas'],['lavan','Lavandería'],['taller','Talleres'],['tablero','Tableros eléctricos']].map(function(z){return it('no',z[0],'<b>'+z[1]+'</b>')}).join('')}
+  else if(i===2){var gr=gres[gi],g=G[gi];h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">¿Puede entrar?</h2><span class="sc">'+(gi+1)+' / '+G.length+'</span></div><div class="gc">'+IC[g.ic].replace('width="36" height="36"','width="96" height="96"')+'<b>'+g.t+'</b></div><div class="gb"><button type="button" class="y" data-g="1" '+(gr!==undefined?'disabled':'')+'>'+IC.ok+' Puedo entrar</button><button type="button" class="n" data-g="0" '+(gr!==undefined?'disabled':'')+'>'+IC.no+' No puedo</button></div><div class="fb '+(gr===undefined?'':(gr===g.ok?'g':'b'))+'">'+(gr===undefined?'':(gr===g.ok?'<b>¡Correcto!</b> ':'<b>No era esa.</b> ')+g.w)+'</div>'}
+  else if(i===3){h='<h2>Durante su visita</h2>'+it('go','mirador','<b>Al mirar las cascadas, respete las distancias de seguridad y la señalización.</b>')+[['camine','Camine sin correr y use los pasamanos en escaleras.'],['aviso','Respete la señalética: piso mojado, desniveles y zonas demarcadas.'],['familia','Si viene con menores, manténgalos siempre a su lado.'],['nofumar','No fume ni encienda fuego fuera de las zonas autorizadas.'],['extintor','No manipule equipos, tableros ni extintores, salvo en una emergencia.'],['auto','Estacione en lugares demarcados y conduzca despacio: hay peatones.']].map(function(t){return it('go',t[0],t[1])}).join('')}
+  else if(i===4){h='<h2>Si hay una emergencia, mantenga la calma</h2><div class="tabs"><button type="button" class="t1 '+(tab==='t1'?'on':'')+'" data-t="t1">SISMO</button><button type="button" class="t2 '+(tab==='t2'?'on':'')+'" data-t="t2">INCENDIO</button><button type="button" class="t3 '+(tab==='t3'?'on':'')+'" data-t="t3">EVACUACIÓN</button></div><div class="ban" style="background:'+COL[tab]+'">'+BAN[tab].map(function(b){return '<div><div class="pi">'+IC[b[0]].replace('width="36" height="36"','width="46" height="46"')+'</div>'+b[1]+'</div>'}).join('')+'</div><div class="pan">'+E[tab].map(function(s,k){return '<div class="step"><div class="n" style="background:'+COL[tab]+'">'+(k+1)+'</div><div>'+s+'</div></div>'}).join('')+'<div class="tel"><em>EMERGENCIAS</em> · SAMU 131 · Bomberos 132 · Carabineros 133</div></div><p class="lead" style="font-size:14px;margin-top:10px">La zona de seguridad y las vías de evacuación están señalizadas; el personal del hotel le indicará dónde están.</p>'}
   else if(i<ID){var k=i-QI,q=Q[k],r=resp[k];h='<p style="margin:0 0 6px;font-weight:700;color:#5b6b80">Pregunta '+(k+1)+' de '+QN+'</p><p class="q">'+q.q+'</p>'+q.o.map(function(o,j){var c='';if(r!==undefined){if(j===q.a)c=' g';else if(j===r)c=' b'}return '<button type="button" class="op'+c+'" data-o="'+j+'">'+o+'</button>'}).join('')+'<div class="fb '+(r===undefined?'':(r===q.a?'g':'b'))+'">'+(r===undefined?'':(r===q.a?'<b>¡Correcto!</b> ':'<b>No era esa.</b> ')+q.w)+'</div>'}
-  else if(i===ID){h='<h2>Sus datos</h2><label for="nom">Nombre completo</label><input id="nom" type="text" autocomplete="name" value="'+esc(nom)+'"><label for="rut">RUT</label><input id="rut" type="text" inputmode="text" autocomplete="off" placeholder="12.345.678-9" value="'+esc(rut)+'"><label for="emp">Empresa o institución</label><input id="emp" type="text" value="'+esc(emp)+'"><div class="err" id="er"></div>'}
+  else if(i===ID){h='<h2>Sus datos</h2><label for="nom">Nombre completo</label><input id="nom" type="text" autocomplete="name" value="'+esc(nom)+'"><label for="rut">RUT</label><input id="rut" type="text" autocomplete="off" placeholder="12.345.678-9" value="'+esc(rut)+'"><label for="emp">Empresa o institución</label><input id="emp" type="text" value="'+esc(emp)+'"><div class="err" id="er"></div>'}
   else{h='<h2>Su firma</h2><p class="lead">Declaro haber recibido y comprendido esta introducción de seguridad y me comprometo a cumplirla durante mi visita.</p><canvas id="fc"></canvas><button type="button" class="lnk" id="bor">Borrar firma</button><div class="err" id="er"></div>'}
+  var kk=i+':'+gi;if(kk!==window.__kk){window.__kk=kk;$('m').style.animation='none';void $('m').offsetWidth;$('m').style.animation=''}
   $('m').innerHTML=h; $('pg').style.width=(i/(N-1)*100)+'%';
   $('bPrev').style.visibility=i?'visible':'hidden';
   var nx=$('bNext'); nx.textContent=i===IF?'Generar mi credencial':'Siguiente';
@@ -161,6 +215,44 @@ function enviar(url){
     return fetch(SCRIPT_URL,{method:'POST',body:body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}}).then(function(){return 'enviado'}).catch(function(){return false});
   });
 }
+
+function credencial(firmaUrl){
+  return new Promise(function(res){
+    var W=640,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
+    var bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0b2c4d');bg.addColorStop(.55,'#0E3962');bg.addColorStop(1,'#14508d');g.fillStyle=bg;g.fillRect(0,0,W,H);
+    g.strokeStyle='#D4A537';g.lineWidth=5;g.strokeRect(16,16,W-32,H-32);g.lineWidth=1.5;g.strokeRect(26,26,W-52,H-52);
+    var rg=g.createRadialGradient(W/2,170,60,W/2,170,330);rg.addColorStop(0,'rgba(255,255,255,.22)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,W,520);
+    g.fillStyle='#fff';g.beginPath();g.arc(W/2,170,112,0,7);g.fill();g.strokeStyle='#D4A537';g.lineWidth=6;g.beginPath();g.arc(W/2,170,112,0,7);g.stroke();
+    function fin(){
+      g.textAlign='center';g.fillStyle='#fff';g.font='bold 30px system-ui,Arial';g.fillText('HOTEL SALTO DEL LAJA',W/2,352);
+      var gl=g.createLinearGradient(W/2-170,0,W/2+170,0);gl.addColorStop(0,'rgba(212,165,55,0)');gl.addColorStop(.5,'#F0CC6A');gl.addColorStop(1,'rgba(212,165,55,0)');g.fillStyle=gl;g.fillRect(W/2-170,368,340,5);
+      var tg=g.createLinearGradient(0,420,0,480);tg.addColorStop(0,'#F7DE8F');tg.addColorStop(1,'#C9962A');g.fillStyle=tg;g.font='bold 84px system-ui,Arial';g.fillText('VISITA',W/2,472);
+      g.fillStyle='#fff';var n=nom.trim().toUpperCase(),fs=44;g.font='bold '+fs+'px system-ui,Arial';while(g.measureText(n).width>W-90&&fs>22){fs-=2;g.font='bold '+fs+'px system-ui,Arial'}g.fillText(n,W/2,552);
+      g.font='28px system-ui,Arial';g.fillText('RUT '+rutFmt(rut),W/2,600);
+      var e=emp.trim();if(e){fs=28;g.font=fs+'px system-ui,Arial';while(g.measureText(e).width>W-90&&fs>16){fs-=2;g.font=fs+'px system-ui,Arial'}g.fillStyle='#F0CC6A';g.fillText(e,W/2,644)}
+      g.fillStyle='rgba(255,255,255,.6)';g.fillRect(60,676,W-120,2);
+      g.fillStyle='#fff';g.font='bold 25px system-ui,Arial';g.fillText('✔ Inducción de seguridad realizada',W/2,722);
+      var d=new Date(),p=function(n){return ('0'+n).slice(-2)};
+      g.font='24px system-ui,Arial';g.fillText(p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes()),W/2,758);
+      g.fillStyle='#fff';g.fillRect(70,790,W-140,130);
+      var im=new Image();im.onload=function(){var sc=Math.min((W-160)/im.width,110/im.height);var w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,795+(120-h)/2,w,h);g.fillStyle='#fff';g.font='18px system-ui,Arial';g.fillText('Firma del visitante · válida solo el día de emisión',W/2,952);res(c.toDataURL('image/png'))};im.src=firmaUrl;
+    }
+    var lg=new Image();lg.onload=function(){g.save();g.beginPath();g.arc(W/2,170,102,0,7);g.clip();g.drawImage(lg,W/2-110,60,220,220);g.restore();fin()};lg.onerror=fin;lg.src='logo-hotel.jpg';
+  });
+}
+function confeti(){
+  var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var cols=['#D4A537','#F0CC6A','#0E3962','#ffffff','#5AA9E6'],ps=[];
+  for(var k=0;k<90;k++)ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3.5,r:3+Math.random()*4,c:cols[k%5],a:Math.random()*6});
+  var t0=Date.now();(function f(){x.clearRect(0,0,c.width,c.height);var el=Date.now()-t0;ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-el/2600);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(el<2600)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+function firmaImg(){var cv=$('fc'),o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;var g=o.getContext('2d');g.drawImage(cv,0,0);return o.toDataURL('image/png')}
+function nombreArchivo(){var d=new Date(),p=function(n){return ('0'+n).slice(-2)};return 'Credencial visita '+nom.trim().replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g,'').replace(/\s+/g,' ')+' '+p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear()+'.png'}
+function enviar(url){
+  var body=JSON.stringify({accion:'visita',nombre:nom.trim(),rut:rutFmt(rut),empresa:emp.trim(),imagen:url});
+  return fetch(SCRIPT_URL,{method:'POST',body:body,headers:{'Content-Type':'text/plain;charset=utf-8'}}).then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)}).catch(function(){
+    return fetch(SCRIPT_URL,{method:'POST',body:body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}}).then(function(){return 'enviado'}).catch(function(){return false});
+  });
+}
 $('m').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b||done)return;
   if(b.dataset.t){var y=window.scrollY;tab=b.dataset.t;render();window.scrollTo(0,y)}
@@ -182,7 +274,7 @@ $('bNext').onclick=function(){
   $('bNext').disabled=true;$('bNext').textContent='Generando…';
   var fu=firmaImg();
   credencial(fu).then(function(url){
-    done={url:url,est:'',txt:'Enviando el respaldo al hotel…'};render();window.scrollTo(0,0);
+    done={url:url,est:'',txt:'Enviando el respaldo al hotel…'};render();window.scrollTo(0,0);try{confeti()}catch(e){}
     return enviar(url).then(function(r){
       done.est=r?'ok':'err';
       done.txt=r?'<b>✔ Listo.</b> Su credencial quedó respaldada en el hotel. Descárguela y muéstrela en recepción.':'<b>No se pudo enviar el respaldo.</b> Descargue igual su credencial y muéstrela en recepción.';
@@ -192,4 +284,5 @@ $('bNext').onclick=function(){
 };
 render();
 })();
+
 </script></body></html>
