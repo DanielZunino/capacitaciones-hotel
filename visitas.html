@@ -66,6 +66,20 @@ footer button{flex:1;border:0;border-radius:14px;padding:16px;font-size:17px;fon
 #bNext:disabled{opacity:.35;box-shadow:none}
 .small{font-size:12.5px;color:#5b6b80;text-align:center;padding:0 16px 8px}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.zg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zt{background:#fff;border:1px solid #e1e9f2;border-top:6px solid var(--red);border-radius:16px;padding:12px 6px 10px;text-align:center;font-weight:800;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 3px 10px rgba(14,57,98,.08)}
+.zt.ok{border-top-color:var(--green)}
+.rec{margin-top:12px;background:#FFF6DC;border:1px solid #ecd58f;border-left:6px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.35}
+.sl .slh{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px;margin-bottom:12px;color:#fff;box-shadow:0 6px 16px rgba(14,57,98,.25)}
+.sl .slh h2{margin:0;color:#fff;font-size:21px;line-height:1.2}
+.slb{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#e6eef7);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.hg{border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.hg.y{background:#E6F3E7;border:1px solid #b8dcba}.hg.n{background:#FBEAEA;border:1px solid #f0bcbc}
+.hg .chip{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;padding:4px 12px;border-radius:20px;margin-bottom:6px}
+.hg.y .chip{background:var(--green)}.hg.n .chip{background:var(--red)}
+.hg .li{font-size:16px;line-height:1.3;padding:5px 0 5px 22px;position:relative}
+.hg .li::before{content:"";position:absolute;left:3px;top:12px;width:9px;height:9px;border-radius:50%}
+.hg.y .li::before{background:var(--green)}.hg.n .li::before{background:var(--red)}
 @media print{header,footer,.prog,.small,.gl{display:none}}
 </style></head><body>
 <div class="app">
@@ -121,21 +135,22 @@ var HERO='<svg viewBox="0 0 360 168" width="100%" xmlns="http://www.w3.org/2000/
 
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyFS6WzpLIyS8na1YvNxEad80nYTJVtlfaW7pb8qDjv58bGnLPFr8WKlDHYpBAERELUfQ/exec';
 var $=function(i){return document.getElementById(i)};
-var Q=[
- {q:'Está en un sismo. ¿Qué hace durante el movimiento?',o:['Salgo corriendo mientras se mueve todo','Me agacho, me cubro y me afirmo, lejos de los ventanales','Me asomo a la ventana a mirar'],a:1,w:'Agacharse, cubrirse y afirmarse lo protege de objetos que caen. Evacúe con calma cuando el movimiento termine.'},
- {q:'Hay humo en un pasillo. ¿Cómo evacúa?',o:['Por la vía de evacuación, agachado y sin correr','Me quedo en mi lugar esperando que pase','Vuelvo por mis cosas y luego salgo'],a:0,w:'El humo sube: avance agachado por la vía señalizada. Nunca regrese por pertenencias.'},
- {q:'Quiere conocer la cocina del hotel. ¿Qué hace?',o:['Entro si la puerta está abierta','Pido autorización y voy acompañado por personal del hotel','Entro rápido y salgo'],a:1,w:'Las áreas de servicio tienen riesgos propios: solo se ingresa con autorización y acompañamiento.'},
- {q:'Está en el mirador de las cascadas. ¿Qué hace?',o:['Me acerco al borde para sacar una buena foto','Respeto las distancias de seguridad y la señalización','Paso la baranda para ver mejor'],a:1,w:'Las barandas y la señalización marcan hasta dónde es seguro llegar. Respételas siempre.'}
-];
-var G=[{t:'La recepción del hotel',ic:'recep',ok:true,w:'Es zona de público: puede estar ahí.'},{t:'La cocina',ic:'cocina',ok:false,w:'Es un área de servicio: solo con autorización y acompañado.'},{t:'El mirador de las cascadas, detrás de la baranda',ic:'mirador',ok:true,w:'Mire desde la zona habilitada y respete la señalización.'},{t:'Pasar la baranda, cerca del borde de la cascada',ic:'borde',ok:false,w:'Respete las distancias de seguridad: la baranda marca el límite.'},{t:'La sala de calderas',ic:'fuego',ok:false,w:'Es una zona restringida: no se ingresa sin autorización.'},{t:'La sala donde será su capacitación',ic:'sala',ok:true,w:'Es el lugar de su actividad: puede ingresar.'}];
+var SL={
+ cas:{ic:'mirador',c:'#1E78C2',t:'Las cascadas, de lejos y con respeto',h:['Mire desde las zonas habilitadas','Respete las distancias de seguridad','Respete la señalización'],e:['Pasar las barandas o acercarse al borde','Subirse a rocas o zonas mojadas'],r:'La baranda y los letreros marcan hasta dónde llegar.'},
+ cam:{ic:'camine',c:'#C9962A',t:'Al caminar por el hotel',h:['Camine sin correr','Use los pasamanos en las escaleras','Fíjese en los letreros: piso mojado, desniveles','Conduzca despacio en el estacionamiento: hay peatones'],e:['Usar el celular al subir o bajar escaleras'],r:'Con calma y mirando por dónde camina.'},
+ men:{ic:'familia',c:'#7B5EA7',t:'Si viene con niños',h:['Manténgalos siempre a su lado','Tómelos de la mano cerca de escaleras y cascadas'],e:['Dejarlos solos en pasillos, estacionamientos o miradores'],r:'Los niños siempre acompañados por un adulto.'},
+ fue:{ic:'nofumar',c:'#C62828',t:'Fuego y equipos',h:['Fume solo en las zonas autorizadas','Pida ayuda al personal si necesita algo'],e:['Encender fuego fuera de las zonas autorizadas','Tocar tableros, equipos o extintores, salvo en una emergencia'],r:'Si algo no le corresponde, no lo toque.'}
+};
 var E={t1:['Agáchese, cúbrase y afírmese, lejos de ventanales y objetos que puedan caer.','Cuando el movimiento termine, evacúe con calma.','Siga al personal del hotel hasta la zona de seguridad.'],
  t2:['Avise de inmediato al personal del hotel o llame al 132.','Salga por la vía de evacuación, sin correr. Con humo, avance agachado.','No intente apagar el fuego si no está capacitado.'],
  t3:['Siga al personal y la señalética de color verde.','Permanezca en la zona de seguridad hasta que el coordinador de la emergencia lo indique.','No regrese a buscar pertenencias.']};
 var BAN={t1:[['sismo','AGÁCHESE'],['escudo','CÚBRASE'],['mano','AFÍRMESE']],t2:[['mega','AVISE'],['evac','SALGA SIN CORRER'],['gatea','AGACHADO CON HUMO']],t3:[['evac','SIGA LA SEÑAL VERDE'],['zona','ZONA DE SEGURIDAD'],['noreg','NO REGRESE']]};
 var COL={t1:'#C9962A',t2:'#C62828',t3:'#2E7D32'};
-var QI=5, QN=Q.length, ID=QI+QN, IF=ID+1, N=IF+1;
-var gi=0,gok=0,gres={},i=0,tab='t1',resp={},nom='',rut='',emp='',firmada=false,done=null;
-var GUIA=['Lea con calma y toque «Siguiente» cuando termine.','Estas son las zonas donde no puede entrar sin autorización. Toque «Siguiente».','','Lea los consejos. Fíjese en el aviso de las cascadas. Luego toque «Siguiente».','Toque cada pestaña (sismo, incendio, evacuación) y lea los pasos. Luego toque «Siguiente».','','','','','Escriba su nombre completo, su RUT y su empresa. Luego toque «Siguiente».','Firme con el dedo dentro del recuadro. Si se equivoca, toque «Borrar firma». Luego toque «Generar mi credencial».'];
+var TIT={t1:'Si hay un sismo',t2:'Si hay un incendio',t3:'Cómo evacuar'};
+var ST=['bienv','zonas','cas','cam','men','fue','t1','t2','t3','resumen','datos','firma'];
+var ID=ST.indexOf('datos'), IF=ST.indexOf('firma'), N=ST.length;
+var i=0,resp={},nom='',rut='',emp='',firmada=false,done=null;
+var GUIA={bienv:'Lea con calma y toque «Siguiente» cuando termine.',zonas:'Estas son las zonas donde no puede entrar sin autorización.',cas:'Mire las imágenes: lo verde se hace, lo rojo se evita.',cam:'Mire las imágenes: lo verde se hace, lo rojo se evita.',men:'Mire las imágenes: lo verde se hace, lo rojo se evita.',fue:'Mire las imágenes: lo verde se hace, lo rojo se evita.',t1:'Así se actúa en una emergencia. Lea los pasos.',t2:'Así se actúa en una emergencia. Lea los pasos.',t3:'Así se actúa en una emergencia. Lea los pasos.',resumen:'Un resumen de lo más importante. Luego toque «Siguiente».',datos:'Escriba su nombre completo, su RUT y su empresa. Luego toque «Siguiente».',firma:'Firme con el dedo dentro del recuadro. Si se equivoca, toque «Borrar firma». Luego toque «Generar mi credencial».'};
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function it(c,ico,h){return '<div class="it '+c+'"><div class="tile">'+IC[ico]+'</div><div>'+h+'</div></div>'}
 function badge(ico){return '<div class="badge">'+IC[ico].replace('width="36" height="36"','width="62" height="62"')+'</div>'}
@@ -143,13 +158,14 @@ function rutOk(r){r=String(r).replace(/[^0-9kK]/g,'').toUpperCase();if(r.length<
 function rutFmt(r){r=String(r).replace(/[^0-9kK]/g,'').toUpperCase();if(r.length<2)return r;var c=r.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return c+'-'+r.slice(-1)}
 
 function guia(){
-  var t=GUIA[i]||'',paso=(done?N:i+1);
+  var t=GUIA[ST[i]]||'',paso=(done?N:i+1);
   if(done)t='¡Listo! Toque «Descargar mi credencial» y muéstrela en recepción.';
-  else if(i===2){t=gres[gi]===undefined?'Lugar '+(gi+1)+' de '+G.length+': ¿puede entrar? Toque su respuesta.':'Lea la explicación y toque «Siguiente».'}
-  else if(i>=QI&&i<ID){var k=i-QI;t=resp[k]===undefined?'Pregunta '+(k+1)+' de '+QN+': toque la respuesta que crea correcta.':'Lea la explicación y toque «Siguiente».'}
   $('gd').innerHTML='<div><small>PASO '+paso+' DE '+N+'</small>'+t+'</div><button type="button" id="vz" aria-label="Escuchar">'+IC.escucha+'</button>';
-  $('vz').onclick=function(){leer(t.replace(/«|»/g,''))};
+  $('vz').onclick=function(){leer((t+'. '+$('m').innerText).replace(/«|»/g,'').replace(/\n+/g,'. ').replace(/SAMU/g,'samu').replace(/\bRUT\b/g,'rut'))};
 }
+function big(ic,px){return IC[ic].replace('width="36" height="36"','width="'+px+'" height="'+px+'"')}
+function li(t){return '<div class="li">'+t+'</div>'}
+function slide(s){return '<div class="sl"><div class="slh" style="background:linear-gradient(135deg,'+s.c+',#0E3962)"><div class="slb">'+big(s.ic,78)+'</div><h2>'+s.t+'</h2></div>'+(s.h?'<div class="hg y"><span class="chip">'+IC.ok+' HAGA</span>'+s.h.map(li).join('')+'</div>':'')+(s.e?'<div class="hg n"><span class="chip">'+IC.no+' EVITE</span>'+s.e.map(li).join('')+'</div>':'')+'<div class="rec"><b>Recuerde:</b> '+s.r+'</div></div>'}
 function leer(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 
 function render(){
@@ -158,19 +174,19 @@ function render(){
     h='<h2>Su credencial está lista</h2><img class="pv" alt="Credencial de visita" src="'+done.url+'"><div class="fb '+(done.est==='ok'?'g':done.est==='err'?'b':'')+'" id="est">'+done.txt+'</div>';
     $('m').innerHTML=h;$('pg').style.width='100%';$('bPrev').style.visibility='hidden';$('bNext').textContent='Descargar mi credencial';$('bNext').disabled=false;guia();return;
   }
-  if(i===0){h='<div class="hero">'+HERO+'</div><div class="wb">¡Le damos la bienvenida al Hotel Salto del Laja!</div><p class="lead">Antes de su capacitación, una breve introducción para que su visita sea segura. Al final recibirá su credencial.</p>'+it('ok','registro','<b>Regístrese</b> en recepción antes de ingresar.')+it('ok','credencial','<b>Credencial visible</b> durante toda su visita.')+it('ok','acomp','<b>Siempre acompañado</b> por personal del hotel en áreas de servicio.')}
-  else if(i===1){h='<h2>Sin autorización, no ingrese a</h2>'+[['cocina','Cocina'],['bodega','Bodegas'],['fuego','Calderas y sala de máquinas'],['lavan','Lavandería'],['taller','Talleres'],['tablero','Tableros eléctricos']].map(function(z){return it('no',z[0],'<b>'+z[1]+'</b>')}).join('')}
-  else if(i===2){var gr=gres[gi],g=G[gi];h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">¿Puede entrar?</h2><span class="sc">'+(gi+1)+' / '+G.length+'</span></div><div class="gc">'+IC[g.ic].replace('width="36" height="36"','width="96" height="96"')+'<b>'+g.t+'</b></div><div class="gb"><button type="button" class="y" data-g="1" '+(gr!==undefined?'disabled':'')+'>'+IC.ok+' Puedo entrar</button><button type="button" class="n" data-g="0" '+(gr!==undefined?'disabled':'')+'>'+IC.no+' No puedo</button></div><div class="fb '+(gr===undefined?'':(gr===g.ok?'g':'b'))+'">'+(gr===undefined?'':(gr===g.ok?'<b>¡Correcto!</b> ':'<b>No era esa.</b> ')+g.w)+'</div>'}
-  else if(i===3){h='<h2>Durante su visita</h2>'+it('go','mirador','<b>Al mirar las cascadas, respete las distancias de seguridad y la señalización.</b>')+[['camine','Camine sin correr y use los pasamanos en escaleras.'],['aviso','Respete la señalética: piso mojado, desniveles y zonas demarcadas.'],['familia','Si viene con menores, manténgalos siempre a su lado.'],['nofumar','No fume ni encienda fuego fuera de las zonas autorizadas.'],['extintor','No manipule equipos, tableros ni extintores, salvo en una emergencia.'],['auto','Estacione en lugares demarcados y conduzca despacio: hay peatones.']].map(function(t){return it('go',t[0],t[1])}).join('')}
-  else if(i===4){h='<h2>Si hay una emergencia, mantenga la calma</h2><div class="tabs"><button type="button" class="t1 '+(tab==='t1'?'on':'')+'" data-t="t1">SISMO</button><button type="button" class="t2 '+(tab==='t2'?'on':'')+'" data-t="t2">INCENDIO</button><button type="button" class="t3 '+(tab==='t3'?'on':'')+'" data-t="t3">EVACUACIÓN</button></div><div class="ban" style="background:'+COL[tab]+'">'+BAN[tab].map(function(b){return '<div><div class="pi">'+IC[b[0]].replace('width="36" height="36"','width="46" height="46"')+'</div>'+b[1]+'</div>'}).join('')+'</div><div class="pan">'+E[tab].map(function(s,k){return '<div class="step"><div class="n" style="background:'+COL[tab]+'">'+(k+1)+'</div><div>'+s+'</div></div>'}).join('')+'<div class="tel"><em>EMERGENCIAS</em> · SAMU 131 · Bomberos 132 · Carabineros 133</div></div><p class="lead" style="font-size:14px;margin-top:10px">La zona de seguridad y las vías de evacuación están señalizadas; el personal del hotel le indicará dónde están.</p>'}
-  else if(i<ID){var k=i-QI,q=Q[k],r=resp[k];h='<p style="margin:0 0 6px;font-weight:700;color:#5b6b80">Pregunta '+(k+1)+' de '+QN+'</p><p class="q">'+q.q+'</p>'+q.o.map(function(o,j){var c='';if(r!==undefined){if(j===q.a)c=' g';else if(j===r)c=' b'}return '<button type="button" class="op'+c+'" data-o="'+j+'">'+o+'</button>'}).join('')+'<div class="fb '+(r===undefined?'':(r===q.a?'g':'b'))+'">'+(r===undefined?'':(r===q.a?'<b>¡Correcto!</b> ':'<b>No era esa.</b> ')+q.w)+'</div>'}
-  else if(i===ID){h='<h2>Sus datos</h2><label for="nom">Nombre completo</label><input id="nom" type="text" autocomplete="name" value="'+esc(nom)+'"><label for="rut">RUT</label><input id="rut" type="text" autocomplete="off" placeholder="12.345.678-9" value="'+esc(rut)+'"><label for="emp">Empresa o institución</label><input id="emp" type="text" value="'+esc(emp)+'"><div class="err" id="er"></div>'}
-  else{h='<h2>Su firma</h2><p class="lead">Declaro haber recibido y comprendido esta introducción de seguridad y me comprometo a cumplirla durante mi visita.</p><canvas id="fc"></canvas><button type="button" class="lnk" id="bor">Borrar firma</button><div class="err" id="er"></div>'}
-  var kk=i+':'+gi;if(kk!==window.__kk){window.__kk=kk;$('m').style.animation='none';void $('m').offsetWidth;$('m').style.animation=''}
+  var k=ST[i];
+  if(k==='bienv'){h='<div class="hero">'+HERO+'</div><div class="wb">¡Le damos la bienvenida al Hotel Salto del Laja!</div><p class="lead">Antes de su capacitación, una breve introducción para que su visita sea segura. Al final recibirá su credencial.</p>'+it('ok','registro','<b>Regístrese</b> en recepción antes de ingresar.')+it('ok','credencial','<b>Credencial visible</b> durante toda su visita.')+it('ok','acomp','<b>Siempre acompañado</b> por personal del hotel en áreas de servicio.')}
+  else if(k==='zonas'){h='<h2>Sin autorización, no ingrese a</h2><div class="zg">'+[['cocina','Cocina'],['bodega','Bodegas'],['fuego','Calderas y sala de máquinas'],['lavan','Lavandería'],['taller','Talleres'],['tablero','Tableros eléctricos']].map(function(z){return '<div class="zt">'+big(z[0],64)+'<span>'+z[1]+'</span></div>'}).join('')+'</div><div class="rec"><b>Recuerde:</b> para entrar a un área de servicio, pida autorización y vaya con personal del hotel.</div>'}
+  else if(SL[k]){h=slide(SL[k])}
+  else if(k==='t1'||k==='t2'||k==='t3'){tab=k;h='<h2>'+TIT[k]+'</h2><div class="ban" style="background:'+COL[k]+'">'+BAN[k].map(function(b){return '<div><div class="pi">'+big(b[0],46)+'</div>'+b[1]+'</div>'}).join('')+'</div><div class="pan">'+E[k].map(function(s,n){return '<div class="step"><div class="n" style="background:'+COL[k]+'">'+(n+1)+'</div><div>'+s+'</div></div>'}).join('')+'<div class="tel"><em>EMERGENCIAS</em> · SAMU 131 · Bomberos 132 · Carabineros 133</div></div><p class="lead" style="font-size:14px;margin-top:10px">La zona de seguridad y las vías de evacuación están señalizadas; el personal del hotel le indicará dónde están.</p>'}
+  else if(k==='resumen'){h='<h2>Para recordar</h2><div class="zg rs">'+[['acomp','Siempre acompañado en áreas de servicio'],['credencial','Credencial visible'],['mirador','Cascadas: distancia y señalización'],['zona','En una emergencia, siga la señal verde']].map(function(z){return '<div class="zt ok">'+big(z[0],64)+'<span>'+z[1]+'</span></div>'}).join('')+'</div><p class="lead" style="margin-top:14px">Eso es todo. Ahora complete sus datos y firme para recibir su credencial.</p>'}
+  else if(k==='datos'){h='<h2>Sus datos</h2><label for="nom">Nombre completo</label><input id="nom" type="text" autocomplete="name" value="'+esc(nom)+'"><label for="rut">RUT</label><input id="rut" type="text" autocomplete="off" placeholder="12.345.678-9" value="'+esc(rut)+'"><label for="emp">Empresa o institución</label><input id="emp" type="text" value="'+esc(emp)+'"><div class="err" id="er"></div>'}
+  else{h='<h2>Su firma</h2><p class="lead">Declaro haber recibido esta introducción de seguridad y me comprometo a cumplirla durante mi visita.</p><canvas id="fc"></canvas><button type="button" class="lnk" id="bor">Borrar firma</button><div class="err" id="er"></div>'}
+  var kk=''+i;if(kk!==window.__kk){window.__kk=kk;$('m').style.animation='none';void $('m').offsetWidth;$('m').style.animation=''}
   $('m').innerHTML=h; $('pg').style.width=(i/(N-1)*100)+'%';
   $('bPrev').style.visibility=i?'visible':'hidden';
   var nx=$('bNext'); nx.textContent=i===IF?'Generar mi credencial':'Siguiente';
-  nx.disabled=(i>=QI&&i<ID&&resp[i-QI]===undefined)||(i===2&&gres[gi]===undefined);
+  nx.disabled=false;
   if(i===ID){$('nom').oninput=function(){nom=this.value};$('emp').oninput=function(){emp=this.value};$('rut').oninput=function(){rut=this.value};$('rut').onblur=function(){this.value=rut=rutFmt(this.value)}}
   if(i===IF)initFirma();
   guia();
@@ -253,13 +269,7 @@ function enviar(url){
     return fetch(SCRIPT_URL,{method:'POST',body:body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}}).then(function(){return 'enviado'}).catch(function(){return false});
   });
 }
-$('m').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b||done)return;
-  if(b.dataset.t){var y=window.scrollY;tab=b.dataset.t;render();window.scrollTo(0,y)}
-  else if(b.dataset.g!==undefined){if(gres[gi]===undefined){var okg=(b.dataset.g==='1')===G[gi].ok;gres[gi]=(b.dataset.g==='1');if(okg)gok++;var y3=window.scrollY;render();window.scrollTo(0,y3);try{leer((okg?'Correcto. ':'No era esa. ')+G[gi].w)}catch(x){}}}
-  else if(b.dataset.o!==undefined){var k=i-QI;if(resp[k]===undefined){resp[k]=+b.dataset.o;var y2=window.scrollY;render();window.scrollTo(0,y2);var ok=+b.dataset.o===Q[k].a;try{leer((ok?'Correcto. ':'No era esa. ')+Q[k].w)}catch(x){}}}
-});
-$('bPrev').onclick=function(){if(done)return;if(i===2&&gi>0){gi--;render();window.scrollTo(0,0);return}if(i>0){i--;if(i===2)gi=G.length-1;render();window.scrollTo(0,0)}};
+$('bPrev').onclick=function(){if(done)return;if(i>0){i--;render();window.scrollTo(0,0)}};
 $('bNext').onclick=function(){
   if(done){var a=document.createElement('a');a.href=done.url;a.download=nombreArchivo();document.body.appendChild(a);a.click();a.remove();return}
   if(i===ID){
@@ -268,7 +278,6 @@ $('bNext').onclick=function(){
     if(!rutOk(rut)){er.textContent='El RUT no es válido. Revíselo (ejemplo: 12.345.678-9).';$('rut').focus();return}
     rut=rutFmt(rut);
   }
-  if(i===2&&gi<G.length-1){gi++;render();window.scrollTo(0,0);return}
   if(i<IF){i++;render();window.scrollTo(0,0);return}
   if(!firmada){$('er').textContent='Firme con el dedo dentro del recuadro.';return}
   $('bNext').disabled=true;$('bNext').textContent='Generando…';
