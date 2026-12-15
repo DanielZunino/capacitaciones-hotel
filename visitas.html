@@ -13,7 +13,7 @@ header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b2c
 header::after{content:"";position:absolute;inset:0 -40% 0 auto;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-20deg);animation:sh 7s ease-in-out infinite}
 @keyframes sh{0%,60%{transform:translateX(120%) skewX(-20deg)}100%{transform:translateX(-260%) skewX(-20deg)}}
 header img{width:54px;height:54px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex:none;box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(0,0,0,.35)}
-header b{display:block;font-size:19px;line-height:1.15;letter-spacing:.2px}header span{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.6px}
+header b{display:block;font-size:17px;line-height:1.15;letter-spacing:.2px}header span{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.6px}
 .gl{height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
 .prog{height:6px;background:#dfe5ee}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s;border-radius:0 6px 6px 0}
 #gd{margin:12px 16px 0;padding:10px 12px;display:flex;gap:10px;align-items:center;min-height:66px;font-size:15px;line-height:1.3;font-weight:600;background:linear-gradient(135deg,#EAF2FB,#fff);border:1px solid #cfdcec;border-left:6px solid var(--gold);border-radius:14px;box-shadow:0 3px 10px rgba(14,57,98,.08)}
@@ -80,6 +80,24 @@ footer button{flex:1;border:0;border-radius:14px;padding:16px;font-size:17px;fon
 .hg .li{font-size:16px;line-height:1.3;padding:5px 0 5px 22px;position:relative}
 .hg .li::before{content:"";position:absolute;left:3px;top:12px;width:9px;height:9px;border-radius:50%}
 .hg.y .li::before{background:var(--green)}.hg.n .li::before{background:var(--red)}
+#dedo{position:fixed;z-index:60;display:none;flex-direction:column;align-items:center;transform:translateX(-50%);pointer-events:none;animation:gbob .9s ease-in-out infinite}
+#dedo .dl{background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:1px;padding:4px 10px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
+#dedo.up{flex-direction:column-reverse}#dedo .dd{font-size:46px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+@keyframes gbob{0%,100%{margin-top:0}50%{margin-top:10px}}
+.leyendo{background-color:#FFF4CC!important;box-shadow:0 0 0 4px #FFF4CC;border-radius:8px;transition:background-color .3s}
+.slh h2.leyendo{background:none!important;box-shadow:none;outline:3px solid #fff;outline-offset:4px}
+.ban>div.leyendo{background:rgba(255,255,255,.28)!important;box-shadow:none}
+.tel.leyendo{outline:3px solid var(--gold)}
+header .vb{margin-left:auto;display:flex;gap:8px;position:relative;z-index:2}
+header .vb button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+#vozMenu{display:none;position:fixed;top:72px;right:10px;z-index:80;width:250px;background:#fff;border:1px solid #cfdcec;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#vozMenu .vmT{color:var(--navy);font-weight:800;font-size:12px;letter-spacing:2px;margin:2px 4px 8px}
+#vozMenu .vmO{display:block;width:100%;text-align:left;background:#f4f7fb;color:var(--navy);border:2px solid #d5e0ec;border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit}
+#vozMenu .vmO b{display:block;font-size:16px}#vozMenu .vmO span{color:#5b6b80;font-size:13px}#vozMenu .vmO.on{border-color:var(--gold)}
+#vozMenu .vmN{color:#5b6b80;font-size:11.5px;line-height:1.35;margin:2px 4px}
+#vozBanner{position:fixed;left:10px;right:10px;bottom:12px;z-index:70;background:#FFF6DC;border:2px solid var(--gold);border-radius:16px;padding:14px 16px 12px;color:var(--navy);box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:540px;margin:0 auto}
+#vozBanner button{color:var(--navy)}#vozBanner .btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;width:100%}
+#vozBanner #vbX{background:none;color:var(--navy)}
 @media print{header,footer,.prog,.small,.gl{display:none}}
 </style></head><body>
 <div class="app">
@@ -135,6 +153,147 @@ var HERO='<svg viewBox="0 0 360 168" width="100%" xmlns="http://www.w3.org/2000/
 
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyFS6WzpLIyS8na1YvNxEad80nYTJVtlfaW7pb8qDjv58bGnLPFr8WKlDHYpBAERELUfQ/exec';
 var $=function(i){return document.getElementById(i)};
+
+var SFXm=false;try{SFXm=localStorage.getItem('hsl_cap_mute_v2')==='1'}catch(e){}
+var vozFallas=0,vozUltErr='';
+function vozDisponible(){return !!window.speechSynthesis&&vozFallas<2}
+var ES_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var ES_ANDROID=/Android/i.test(navigator.userAgent);
+function URL_LIMPIA(){return location.href.split('#')[0]}
+var VOZ = (() => {
+  const ss = window.speechSynthesis; let voz = null, token = 0, todas = [];
+  // 3 voces: se busca la mejor voz REAL del equipo (natural / chilena), sin deformar tono ni velocidad
+  const FEM = /catalina|dalia|elvira|paloma|elena|helena|laura|sabina|paulina|m[oó]nica|marisol|isabela|francisca|valentina|salom[eé]|ximena|larissa|abril|paola|renata|sof[ií]a|soledad|ana\b|female|mujer/i;
+  const MAS = /lorenzo|jorge|ra[uú]l|diego|pablo|juan|carlos|[aá]lvaro|enrique|andr[eé]s|gonzalo|tom[aá]s|emilio|gerardo|alonso|rodrigo|arnau|male\b|hombre/i;
+  const RARA = /eddy|flo\b|grandma|grandpa|abuel|rocko|sandy|shelley|reed|bells|bubbles|bad news|good news|whisper|zarvox|trinoids|organ|jester|superstar|wobble|boing|bahh|cellos/i;
+  const PERFILES = {
+    catalina: { nombre: 'Catalina 🇨🇱', desc: 'Mujer, chilena, natural', fem: true, pitch: 1, rate: 1 },
+    lorenzo:  { nombre: 'Lorenzo 🇨🇱', desc: 'Hombre, chileno, natural', fem: false, pitch: 1, rate: 1 },
+    paulina:  { nombre: 'Paulina', desc: 'Mujer, latina, clara', fem: true, otra: true, pitch: 1, rate: 1.03 } };
+  const VIEJO = { clara: 'catalina', capitan: 'lorenzo', chispa: 'paulina' };
+  let perfil = 'catalina'; try { perfil = localStorage.getItem('hsl_cap_voz') || 'catalina'; perfil = VIEJO[perfil] || perfil; if (!PERFILES[perfil]) perfil = 'catalina'; } catch (e) {}
+  const calidad = v => (/natural|neural|online|premium|enhanced|mejorad/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 15 : 0) + (v.localService === false ? 5 : 0);
+  const pais = v => { const l = v.lang.replace('_', '-'); return /CL$/i.test(l) || /chile/i.test(v.name) ? 30 : /419|MX|US|AR|CO|PE/i.test(l) ? 12 : 0; };
+  const elegir = () => {
+    if (!ss) return; const vs = ss.getVoices().filter(v => /^es/i.test(v.lang) && !RARA.test(v.name)); if (!vs.length) return;
+    todas = vs.sort((a, b) => (calidad(b) + pais(b)) - (calidad(a) + pais(a))); elegirPerfil();
+  };
+  const esMujer = v => FEM.test(v.name) && !MAS.test(v.name);
+  const vozDe = k => { const p = PERFILES[k], fem = todas.filter(esMujer);
+    if (k === 'lorenzo') { const m = todas.find(v => MAS.test(v.name)); return { v: m || todas[0], pitch: m ? 1 : .88 }; }
+    if (k === 'paulina') { const v = fem[1] || fem[0]; return { v: v || todas[0], pitch: v ? 1 : 1.05 }; }   // solo voces que sabemos que son de mujer
+    return { v: fem[0] || todas[0], pitch: 1 }; };
+  const elegirPerfil = () => { if (!todas.length) return;
+    Object.keys(PERFILES).forEach(k => { const r = vozDe(k); PERFILES[k].v = r.v; PERFILES[k].pitch = r.pitch; PERFILES[k].real = r.v.name.replace(/Microsoft |Google |\(.*?\)| - .*$|Online/g, '').trim(); });
+    const p = PERFILES[perfil]; voz = p.v; p.real = voz.name.replace(/Microsoft |Google |\(.*?\)| - .*$|Online/g, '').trim(); };
+  if (ss) { elegir(); ss.onvoiceschanged = elegir;
+    // iPhone: la voz se habilita con el primer toque en pantalla
+    const unlock = () => { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; ss.speak(u); } catch (e) {} document.removeEventListener('pointerdown', unlock, true); };
+    document.addEventListener('pointerdown', unlock, true); }
+  const DIC = [[/\bEPP\b/g, 'E P P'], [/\bDS\s?(\d+)/g, 'decreto $1'], [/\bSST\b/g, 'seguridad y salud en el trabajo'], [/\bdB\(A\)|\bdB\b/g, 'decibeles'], [/(\d)\s?kg\b/g, '$1 kilos'],
+    [/\bN°/g, 'número'], [/\bart\.\s?/g, 'artículo '], [/\bRIOHS\b/g, 'reglamento interno'], [/\bDIAT\b/g, 'diat'], [/\bTMERT\b/g, 'temert'], [/\bRUT\b/g, 'rut'], [/\bCPHS\b/g, 'comité paritario'], [/\bSAMU\b/g,'samu'],[/\b131\b/g,'uno tres uno'],[/\b132\b/g,'uno tres dos'],[/\b133\b/g,'uno tres tres'],[/[«»"“”]/g, ''], [/\s·\s/g, ', ']];
+  const limpiar = t => DIC.reduce((s, [a, b]) => s.replace(a, b), String(t).replace(/<li>/g, '. ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  function say(texto, alTerminar) {
+    const my = ++token, fin = () => { if (my === token && alTerminar) alTerminar(); };
+    if (!ss || SFXm || !texto) { setTimeout(fin, 700); return; }
+    const txt = limpiar(texto);
+    let hecho = false, reintento = false, arranco = false; const end = () => { if (!hecho) { hecho = true; fin(); } };
+    const crear = conVoz => { const u = new SpeechSynthesisUtterance(txt); if (conVoz && voz) u.voice = voz; u.lang = conVoz && voz ? voz.lang : 'es-ES'; u.rate = PERFILES[perfil].rate; u.pitch = PERFILES[perfil].pitch; u.volume = 1;
+      u.onstart = () => { arranco = true; vozFallas = 0; }; u.onend = end;
+      u.onerror = e => { vozUltErr = e.error || '?'; if (/not-allowed|synthesis-unavailable|audio-hardware|network/.test(e.error || '') && reintento) vozFallas++; if (my !== token) return; if (!reintento && !/interrupted|canceled/.test(e.error || '')) { reintento = true; hablar(crear(false)); } else end(); };
+      return u; };
+    const hablar = u => { try { ss.resume(); ss.speak(u); } catch (e) { end(); } };
+    setTimeout(end, 3000 + txt.length * 110); // respaldo si el teléfono no avisa el final
+    setTimeout(() => { if (!arranco && my === token && !SFXm) { vozFallas = 2; avisoVoz(); } }, 4500); // la voz nunca partió
+    if (ss.speaking || ss.pending) { ss.cancel(); setTimeout(() => { if (my === token) hablar(crear(true)); }, 150); }
+    else hablar(crear(true));
+  }
+  function stop(keep) { if (!keep) token++; try { ss && ss.cancel(); } catch (e) {} }
+  function setPerfil(k) { if (!PERFILES[k]) return; perfil = k; try { localStorage.setItem('hsl_cap_voz', k); } catch (e) {} elegirPerfil(); }
+  return { say, stop, setPerfil, get perfil() { return perfil; }, PERFILES };
+})();
+function avisoVoz() {
+  if (SFXm) return;
+  
+  let el = document.getElementById('vozBanner');
+  if (el) { el.style.display = 'block'; return; }
+  el = document.createElement('div'); el.id = 'vozBanner'; document.body.appendChild(el);
+  const u = URL_LIMPIA();
+  el.innerHTML = '<button id="vbX" aria-label="Cerrar" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#0E3962;font-size:22px">×</button>'
+    + '<div style="font-weight:bold;font-size:16px;margin-bottom:6px">🔇 Aquí no se escucha la lectura</div>'
+    + '<div style="font-size:15px;line-height:1.45;color:#0E3962">Para escucharla: copia el link, abre <b>' + ((ES_IOS?'Safari':'Chrome')) + '</b> y pégalo arriba.</div>'
+    + '<button class="btn" id="vbCopiar" style="margin-top:10px">📋 Copiar link</button>'
+    + '<input id="vbLink" readonly value="' + u + '" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #cfdcec;background:#fff;color:#0E3962;font-size:13px">';
+  document.getElementById('vbX').onclick = () => { el.style.display = 'none'; };
+  const inp = document.getElementById('vbLink'); inp.onclick = () => inp.select();
+  document.getElementById('vbCopiar').onclick = async () => { let ok = false;
+    try { await navigator.clipboard.writeText(u); ok = true; } catch (e) { try { inp.select(); ok = document.execCommand('copy'); } catch (e2) {} }
+    document.getElementById('vbCopiar').textContent = ok ? '✔ Copiado: ahora ábrelo en ' + ((ES_IOS?'Safari':'Chrome')) + ' y pégalo' : 'Mantén apretado el link de abajo y cópialo'; };
+}
+
+
+if(!window.speechSynthesis)setTimeout(avisoVoz,600);
+if(ES_ANDROID&&/; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\/|WhatsApp/i.test(navigator.userAgent))setTimeout(avisoVoz,600);
+var leerTok=0;
+function limpiarMarcas(){leerTok++;document.querySelectorAll('.leyendo').forEach(function(e){e.classList.remove('leyendo')})}
+function leerEls(els,fin){
+  limpiarMarcas();els=els.filter(Boolean);var my=leerTok;
+  if(SFXm){setTimeout(function(){if(my===leerTok&&fin)fin()},500);return}
+  var k=0;
+  function sig(){
+    if(my!==leerTok)return;
+    if(k>0)els[k-1].classList.remove('leyendo');
+    if(k>=els.length){if(fin)fin();return}
+    var e=els[k++];e.classList.add('leyendo');try{e.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}
+    var tx=e.dataset.voz||e.textContent;
+    if(!vozDisponible()){setTimeout(sig,700+tx.length*55);return}
+    VOZ.say(tx,sig);
+  }
+  sig();
+}
+var dedo=null,dedoT=null,dedoIv=null;
+function dedoHide(){if(dedo)dedo.style.display='none';dedoT=null;clearInterval(dedoIv)}
+function dedoPlace(){
+  if(!dedoT||!document.body.contains(dedoT)||!dedoT.offsetParent&&dedoT.id!=='bNext')return dedoHide();
+  var r=dedoT.getBoundingClientRect();
+  dedo.style.left=Math.min(Math.max(r.left+r.width/2,60),document.documentElement.clientWidth-60)+'px';
+  var ab=r.top>150;dedo.classList.toggle('up',!ab);dedo.querySelector('.dd').textContent=ab?'👇':'👆';dedo.style.top=(ab?r.top-84:r.bottom+4)+'px';
+}
+function dedoAt(t,label){
+  if(!dedo){dedo=document.createElement('div');dedo.id='dedo';dedo.innerHTML='<span class="dl"></span><span class="dd">👇</span>';document.body.appendChild(dedo)}
+  dedoT=t;if(!t)return dedoHide();
+  dedo.querySelector('.dl').textContent=label||'AVANZAR';dedo.style.display='flex';dedoPlace();clearInterval(dedoIv);dedoIv=setInterval(dedoPlace,300);
+}
+function leerPantalla(manual){
+  VOZ.stop();dedoHide();limpiarMarcas();
+  var m=$('m'),els=[].slice.call(m.querySelectorAll('h2,.wb,.lead,.it > div:last-child,.zt span,.hg .chip,.hg .li,.rec,.ban > div,.step > div:last-child,.tel'));
+  els.forEach(function(e){if(e.classList.contains('chip'))e.dataset.voz=e.parentNode.classList.contains('y')?'Haga lo siguiente':'Evite lo siguiente'});
+  var k=ST[i],fin=function(){
+    var tail=(k==='datos'||k==='firma')?GUIA[k]:done?'Listo. Toque descargar mi credencial y muéstrela en recepción.':'';
+    var ir=function(){dedoAt($('bNext'),done?'DESCARGAR':k==='firma'?'GENERAR':'SIGUIENTE')};
+    if(tail&&!SFXm)VOZ.say(tail,ir);else ir();
+  };
+  leerEls(els,fin);
+}
+function autoLeer(){
+  if(i===0&&!done){dedoAt($('vz'),'ESCUCHAR');return}
+  setTimeout(function(){leerPantalla(false)},250);
+}
+(function(){
+  var h=document.querySelector('header'),bx=document.createElement('div');bx.className='vb';
+  var bm=document.createElement('button');bm.type='button';bm.id='bMute';bm.setAttribute('aria-label','Silenciar o activar la voz');
+  var bv=document.createElement('button');bv.type='button';bv.id='bVoz';bv.setAttribute('aria-label','Cambiar voz');
+  var SPK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/>';
+  function pm(){bm.innerHTML=SFXm?SPK+'<path d="M17 9l5 6M22 9l-5 6"/></svg>':SPK+'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'}
+  pm();bv.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4" fill="#fff"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 6a4 4 0 0 1 0 6M20 3a8 8 0 0 1 0 12"/></svg>';
+  bx.appendChild(bv);bx.appendChild(bm);h.appendChild(bx);
+  bm.onclick=function(){SFXm=!SFXm;try{localStorage.setItem('hsl_cap_mute_v2',SFXm?'1':'0')}catch(e){}pm();if(SFXm){VOZ.stop();limpiarMarcas()}else leerPantalla(true)};
+  var menu=document.createElement('div');menu.id='vozMenu';document.body.appendChild(menu);
+  function pintar(){menu.innerHTML='<div class="vmT">ELIJA LA VOZ</div>'+Object.keys(VOZ.PERFILES).map(function(k){var p=VOZ.PERFILES[k];return '<button type="button" class="vmO'+(VOZ.perfil===k?' on':'')+'" data-k="'+k+'"><b>'+p.nombre+'</b><span>'+p.desc+(p.real&&p.nombre.indexOf(p.real)<0?' · voz: '+p.real:'')+'</span></button>'}).join('')+'<div class="vmN">Se usa la voz más natural que tenga su equipo.</div>';
+    [].forEach.call(menu.querySelectorAll('.vmO'),function(o){o.onclick=function(){VOZ.setPerfil(o.dataset.k);pintar();SFXm=false;pm();VOZ.say('Hola, soy '+VOZ.PERFILES[o.dataset.k].nombre.replace(/ 🇨🇱/,'')+'. Así le voy a leer la introducción.')}})}
+  bv.onclick=function(e){e.stopPropagation();if(menu.style.display==='block'){menu.style.display='none';return}pintar();menu.style.display='block'};
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==bv&&!bv.contains(e.target))menu.style.display='none'});
+})();
 var SL={
  cas:{ic:'mirador',c:'#1E78C2',t:'Las cascadas, de lejos y con respeto',h:['Mire desde las zonas habilitadas','Respete las distancias de seguridad','Respete la señalización'],e:['Pasar las barandas o acercarse al borde','Subirse a rocas o zonas mojadas'],r:'La baranda y los letreros marcan hasta dónde llegar.'},
  cam:{ic:'camine',c:'#C9962A',t:'Al caminar por el hotel',h:['Camine sin correr','Use los pasamanos en las escaleras','Fíjese en los letreros: piso mojado, desniveles','Conduzca despacio en el estacionamiento: hay peatones'],e:['Usar el celular al subir o bajar escaleras'],r:'Con calma y mirando por dónde camina.'},
@@ -150,7 +309,7 @@ var TIT={t1:'Si hay un sismo',t2:'Si hay un incendio',t3:'Cómo evacuar'};
 var ST=['bienv','zonas','cas','cam','men','fue','t1','t2','t3','resumen','datos','firma'];
 var ID=ST.indexOf('datos'), IF=ST.indexOf('firma'), N=ST.length;
 var i=0,resp={},nom='',rut='',emp='',firmada=false,done=null;
-var GUIA={bienv:'Lea con calma y toque «Siguiente» cuando termine.',zonas:'Estas son las zonas donde no puede entrar sin autorización.',cas:'Mire las imágenes: lo verde se hace, lo rojo se evita.',cam:'Mire las imágenes: lo verde se hace, lo rojo se evita.',men:'Mire las imágenes: lo verde se hace, lo rojo se evita.',fue:'Mire las imágenes: lo verde se hace, lo rojo se evita.',t1:'Así se actúa en una emergencia. Lea los pasos.',t2:'Así se actúa en una emergencia. Lea los pasos.',t3:'Así se actúa en una emergencia. Lea los pasos.',resumen:'Un resumen de lo más importante. Luego toque «Siguiente».',datos:'Escriba su nombre completo, su RUT y su empresa. Luego toque «Siguiente».',firma:'Firme con el dedo dentro del recuadro. Si se equivoca, toque «Borrar firma». Luego toque «Generar mi credencial».'};
+var GUIA={bienv:'Toque el parlante para escuchar la introducción, o «Siguiente» para comenzar.',zonas:'Estas son las zonas donde no puede entrar sin autorización.',cas:'Mire las imágenes: lo verde se hace, lo rojo se evita.',cam:'Mire las imágenes: lo verde se hace, lo rojo se evita.',men:'Mire las imágenes: lo verde se hace, lo rojo se evita.',fue:'Mire las imágenes: lo verde se hace, lo rojo se evita.',t1:'Así se actúa en una emergencia. Lea los pasos.',t2:'Así se actúa en una emergencia. Lea los pasos.',t3:'Así se actúa en una emergencia. Lea los pasos.',resumen:'Un resumen de lo más importante. Luego toque «Siguiente».',datos:'Escriba su nombre completo, su RUT y su empresa. Luego toque «Siguiente».',firma:'Firme con el dedo dentro del recuadro. Si se equivoca, toque «Borrar firma». Luego toque «Generar mi credencial».'};
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function it(c,ico,h){return '<div class="it '+c+'"><div class="tile">'+IC[ico]+'</div><div>'+h+'</div></div>'}
 function badge(ico){return '<div class="badge">'+IC[ico].replace('width="36" height="36"','width="62" height="62"')+'</div>'}
@@ -161,7 +320,7 @@ function guia(){
   var t=GUIA[ST[i]]||'',paso=(done?N:i+1);
   if(done)t='¡Listo! Toque «Descargar mi credencial» y muéstrela en recepción.';
   $('gd').innerHTML='<div><small>PASO '+paso+' DE '+N+'</small>'+t+'</div><button type="button" id="vz" aria-label="Escuchar">'+IC.escucha+'</button>';
-  $('vz').onclick=function(){leer((t+'. '+$('m').innerText).replace(/«|»/g,'').replace(/\n+/g,'. ').replace(/SAMU/g,'samu').replace(/\bRUT\b/g,'rut'))};
+  $('vz').onclick=function(){SFXm=false;try{localStorage.setItem('hsl_cap_mute_v2','0')}catch(e){}var bm=$('bMute');leerPantalla(true)};
 }
 function big(ic,px){return IC[ic].replace('width="36" height="36"','width="'+px+'" height="'+px+'"')}
 function li(t){return '<div class="li">'+t+'</div>'}
@@ -169,10 +328,11 @@ function slide(s){return '<div class="sl"><div class="slh" style="background:lin
 function leer(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 
 function render(){
+  try{VOZ.stop();dedoHide();limpiarMarcas()}catch(e){}
   var h='';
   if(done){
     h='<h2>Su credencial está lista</h2><img class="pv" alt="Credencial de visita" src="'+done.url+'"><div class="fb '+(done.est==='ok'?'g':done.est==='err'?'b':'')+'" id="est">'+done.txt+'</div>';
-    $('m').innerHTML=h;$('pg').style.width='100%';$('bPrev').style.visibility='hidden';$('bNext').textContent='Descargar mi credencial';$('bNext').disabled=false;guia();return;
+    $('m').innerHTML=h;$('pg').style.width='100%';$('bPrev').style.visibility='hidden';$('bNext').textContent='Descargar mi credencial';$('bNext').disabled=false;guia();autoLeer();return;
   }
   var k=ST[i];
   if(k==='bienv'){h='<div class="hero">'+HERO+'</div><div class="wb">¡Le damos la bienvenida al Hotel Salto del Laja!</div><p class="lead">Antes de su capacitación, una breve introducción para que su visita sea segura. Al final recibirá su credencial.</p>'+it('ok','registro','<b>Regístrese</b> en recepción antes de ingresar.')+it('ok','credencial','<b>Credencial visible</b> durante toda su visita.')+it('ok','acomp','<b>Siempre acompañado</b> por personal del hotel en áreas de servicio.')}
@@ -189,7 +349,7 @@ function render(){
   nx.disabled=false;
   if(i===ID){$('nom').oninput=function(){nom=this.value};$('emp').oninput=function(){emp=this.value};$('rut').oninput=function(){rut=this.value};$('rut').onblur=function(){this.value=rut=rutFmt(this.value)}}
   if(i===IF)initFirma();
-  guia();
+  guia();autoLeer();
 }
 function initFirma(){
   var cv=$('fc'),r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);
